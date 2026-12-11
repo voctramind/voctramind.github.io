@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Mamba — VoctraMind</title><link rel="stylesheet" href="mamba.css"><style>
+.mamba-code-cta{margin:4.5rem 0 2rem;padding:clamp(1.5rem,4vw,3rem);border:1px solid rgba(109,101,255,.22);border-radius:26px;background:radial-gradient(ellipse at 90% 10%,rgba(25,207,255,.16),transparent 38%),linear-gradient(120deg,rgba(211,45,255,.09),rgba(109,101,255,.10),rgba(25,207,255,.08));box-shadow:0 18px 50px rgba(57,48,122,.08);display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center}
+.mamba-code-cta .cta-kicker{font:700 .75rem/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6d65ff}.mamba-code-cta h2{margin:.6rem 0 1rem;font-size:clamp(1.8rem,3vw,3rem);line-height:1.08;color:#17183f}.mamba-code-cta h2 span{background:linear-gradient(90deg,#d32dff,#6d65ff,#19cfff);background-clip:text;-webkit-background-clip:text;color:transparent}.mamba-code-cta p{max-width:58ch;color:#41435f;line-height:1.7}.mamba-code-cta .cta-button{display:inline-flex;margin-top:1rem;padding:1rem 1.4rem;border-radius:14px;background:linear-gradient(100deg,#d32dff,#6d65ff,#19cfff);color:white;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(109,101,255,.25)}.mamba-code-cta .cta-art{min-height:170px;display:grid;place-items:center;color:#fff;font:600 1rem/1.7 ui-monospace,monospace}.mamba-code-cta .code-card{padding:1.4rem 1.6rem;border-radius:18px;background:linear-gradient(145deg,#17183f,#252a70);border:1px solid rgba(25,207,255,.45);box-shadow:0 18px 45px rgba(109,101,255,.24);transform:rotate(2deg)}.mamba-code-cta .code-card b{color:#19cfff}.mamba-code-cta .code-card i{color:#d32dff;font-style:normal}@media(max-width:760px){.mamba-code-cta{grid-template-columns:1fr}.mamba-code-cta .cta-art{min-height:120px}}
+
+.mamba-stage .stage-code{margin:.85rem 0 0;border-radius:10px;overflow:hidden;border:1px solid #252b39;background:#10131b}
+.mamba-stage .stage-code summary{cursor:pointer;padding:.55rem .75rem;color:#c9b6ff;font-size:.82rem;font-weight:700;background:#171a24}
+.mamba-stage .stage-code pre{margin:0;padding:.8rem;overflow:auto;color:#e8edf7;font-size:.78rem;line-height:1.55;tab-size:4}
+.mamba-stage .stage-code code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.mamba-stage .stage-code .comment{color:#8f98aa}
+.mamba-stage .stage-code .accent{color:#7edff5}
+
+/* High-visibility derivation disclosure: accent treatment, same page system */
+.derivation-toggle {
+  margin: 34px 0 42px;
+  border: 1px solid rgba(109, 101, 255, .28);
+  border-left: 4px solid #6d65ff;
+  border-radius: 8px;
+  background: linear-gradient(105deg, rgba(109,101,255,.09), rgba(25,207,255,.045));
+  box-shadow: 0 8px 24px rgba(70,60,180,.07);
+  overflow: hidden;
+}
+.derivation-toggle summary {
+  padding: 20px 24px;
+  color: #5148d8;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.55;
+}
+.derivation-toggle summary::-webkit-details-marker { display: none; }
+.derivation-toggle summary::before {
+  content: "＋";
+  display: inline-block;
+  margin-right: 12px;
+  color: #19a9d5;
+  font-weight: 700;
+}
+.derivation-toggle[open] summary::before { content: "−"; }
+.derivation-toggle summary:hover { background: rgba(109,101,255,.07); }
+.derivation-toggle .derivation-body {
+  padding: 2px 24px 20px;
+  border-top: 1px solid rgba(109,101,255,.14);
+}
+.derivation-toggle .derivation-body p { margin-top: 18px; }
+.dynamics-qa {
+  margin: 42px 0;
+  display: grid;
+  gap: 18px;
+}
+.dynamics-qa .qa-item {
+  padding: 23px 25px;
+  border: 1px solid rgba(32,33,36,.11);
+  border-left: 3px solid #6d65ff;
+  border-radius: 5px;
+  background: rgba(109,101,255,.035);
+}
+.dynamics-qa .qa-item h3 {
+  margin: 0 0 12px;
+  color: #5148d8;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+.dynamics-qa .qa-item p { margin: 0 0 12px; }
+.dynamics-qa .qa-item p:last-child { margin-bottom: 0; }
+.dynamics-qa .qa-item ul { margin: 10px 0 0; padding-left: 22px; line-height: 1.8; }
+.dynamics-qa .qa-key {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 4px;
+  background: rgba(25,207,255,.08);
+  color: #253c55;
+  line-height: 1.65;
+}
+@media (max-width: 640px) {
+  .derivation-toggle summary { padding: 16px 18px; }
+  .derivation-toggle .derivation-body { padding: 2px 18px 18px; }
+  .dynamics-qa .qa-item { padding: 18px; }
+}
+
+</style>
+<style>
+/* Explicit SVG palette: prevents browser default black fills from obscuring scan labels. */
+.scan-figure{margin:2.2rem 0 2.8rem;overflow-x:auto}
+.scan-figure svg{display:block;width:100%;min-width:620px;height:auto;overflow:visible}
+.scan-figure svg .fig-state rect{fill:#17183f;stroke:#19cfff;stroke-width:2;filter:url(#glow)}
+.scan-figure svg .fig-map rect{fill:#6d65ff;stroke:#d32dff;stroke-width:1.8}
+.scan-figure svg .fig-combo rect{fill:#242052;stroke:#19cfff;stroke-width:2}
+.scan-figure svg .fig-leaf rect{fill:#31245e;stroke:#d32dff;stroke-width:1.7}
+.scan-figure svg text{font-family:Inter,system-ui,sans-serif;fill:#f7f8ff;font-size:16px;font-weight:600}
+.scan-figure svg .fig-label{fill:#6d65ff;font-size:14px;font-weight:800;letter-spacing:1.5px}
+.scan-figure svg .fig-sub{fill:#626581;font-size:14px;font-weight:500}
+.scan-figure svg .fig-arrow path{fill:none;stroke:#8b82ff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowhead)}
+.scan-figure svg .fig-text text{fill:#f8f8ff;font-size:15px;font-weight:700}
+.scan-figure figcaption{font-size:.92rem;line-height:1.65;color:#60627d;margin-top:14px}
+</style>
+
+<style id="voctramind-scan-diagram-color-fix">
+/* Explicit SVG styling: SVG rect defaults to black when class styles are absent. */
+.fig-state rect{fill:#15152d;stroke:#19cfff;stroke-width:2.5}.fig-state text{fill:#8ff5ff;font-weight:700}
+.fig-map rect{fill:#17132b;stroke:#d32dff;stroke-width:2.5}.fig-map text{fill:#f5d7ff;font-weight:650}
+.fig-combo rect{fill:#101a2d;stroke:#19cfff;stroke-width:2.5}.fig-combo text{fill:#b9f8ff;font-weight:700}
+.fig-leaf rect{fill:#17132b;stroke:#d32dff;stroke-width:2.2}
+.fig-text text{fill:#e9e5ff;font-weight:700}
+.fig-arrow path{stroke:#6d65ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig-label{fill:#d32dff;font-weight:800;letter-spacing:.06em}.fig-sub{fill:#53557a;font-weight:500}
+</style>
+<style id="mamba-numeric-walkthrough">
+.mamba-overview{max-width:100%;}.mamba-figure{margin:1.2rem 0 1.8rem;padding:1rem;background:#fff;border:1px solid #e4dcf6;border-radius:18px;box-shadow:0 10px 28px rgba(58,32,100,.07)}.mamba-figure img{display:block;width:100%;height:auto;object-fit:contain}.mamba-figure figcaption{font-size:.9rem;line-height:1.55;color:#55516b;margin:.75rem .2rem 0}.mamba-example-banner{padding:1.2rem 1.35rem;border-radius:16px;border:1px solid #d8c8ff;background:linear-gradient(110deg,#faf7ff,#f1fbff);margin:1.5rem 0}.mamba-example-banner p{margin:.45rem 0 1rem}.mamba-dim-chips{display:flex;flex-wrap:wrap;gap:.5rem}.mamba-dim-chips span{background:#fff;border:1px solid #e2d8f6;border-radius:999px;padding:.35rem .7rem;font-size:.83rem}.mamba-dim-chips b{color:#6d35d8;margin-right:.25rem}.mamba-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}.mamba-stage{border:1px solid #e4def1;border-radius:16px;padding:1.15rem 1.2rem;background:#fff;box-shadow:0 6px 18px rgba(45,28,85,.04);min-width:0}.stage-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}.stage-head span{display:grid;place-items:center;width:2rem;height:2rem;flex:0 0 2rem;border-radius:50%;background:#6d35d8;color:white;font-weight:700}.stage-head h3{margin:0;font-size:1.12rem}.mamba-stage p{font-size:.94rem;line-height:1.62}.stage-eq{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;line-height:1.7;white-space:normal;overflow-wrap:anywhere;background:#f8f6ff;border-left:3px solid #6d65ff;padding:.7rem .85rem;border-radius:8px;margin:.8rem 0;color:#24213a}.stage-note{font-size:.85rem!important;color:#5b477b;background:#fbf5ff;padding:.65rem .8rem;border-radius:8px}.mamba-shape-summary{padding:1rem 1.15rem;border-radius:14px;background:#10121b;color:#f3f0ff;margin:1.4rem 0}.mamba-shape-summary strong{display:block;color:#bda1ff;margin-bottom:.5rem}.mamba-shape-summary code{display:block;color:#d8f7ff;line-height:1.8;overflow-wrap:anywhere;white-space:normal;font-size:.84rem}@media(max-width:760px){.mamba-stage-grid{grid-template-columns:1fr}.mamba-figure{padding:.5rem}.mamba-stage{padding:1rem}}
+</style>
+</head><body>
+<aside class="lora-map" aria-label="Mamba progression"><div class="map-kicker">DEEP LEARNING / SEQUENCE MODELS</div><div class="map-title">Mamba</div><nav class="timeline">
+<a class="map-item" href="#motivation" data-target="motivation"><span class="map-number">01</span><i class="map-dot"></i><span class="map-copy"><strong>Can state dynamics adapt to input?</strong></span></a>
+<a class="map-item" href="#parameter-options" data-target="parameter-options"><span class="map-number">02</span><i class="map-dot"></i><span class="map-copy"><strong>How can we parameterize input-dependent dynamics?</strong></span></a>
+<a class="map-item" href="#continuous" data-target="continuous"><span class="map-number">03</span><i class="map-dot"></i><span class="map-copy"><strong>Start with continuous dynamics</strong></span></a>
+<a class="map-item" href="#block-overview" data-target="block-overview"><span class="map-number">04</span><i class="map-dot"></i><span class="map-copy"><strong>Full block map + worked example</strong></span></a>
+<a class="map-item" href="#scan-recursive" data-target="scan-recursive"><span class="map-number">05</span><i class="map-dot"></i><span class="map-copy"><strong>Recursive implementation</strong></span></a>
+<a class="map-item" href="#scan-parallel" data-target="scan-parallel"><span class="map-number">06</span><i class="map-dot"></i><span class="map-copy"><strong>Parallel scan</strong></span></a>
+<a class="map-item" href="#implementation-motivation" data-target="implementation-motivation"><span class="map-number">07</span><i class="map-dot"></i><span class="map-copy"><strong>Walking Through the Original Mamba Implementation</strong></span></a>
+</nav></aside>
+<main class="article-page"><nav class="article-nav"><a href="backbones.html">← BACKBONES</a></nav>
+<header class="article-header"><div class="section-label">SEQUENCE MODELS / SELECTIVE STATE SPACE</div><h1>Mamba<br><span>Selective State Spaces</span></h1><p class="article-intro">Mamba keeps the structured recurrence of state-space models, but lets the current input influence how information is written, retained and read. We will derive the mechanism first, build its code piece by piece, and then walk through the original implementation to see how these components come together.</p></header>
+
+<section class="article-section" id="motivation"><div class="question-number">01</div><h2>Can State Dynamics Adapt to the Input?</h2>
+<p>In a recurrent model, the hidden state carries information from earlier positions. A simple linear state update is:</p><div class="equation">\[h_t=Ah_{t-1}+Bx_t.\]</div>
+<p>Here, <code>h_t</code> is the state at position t, <code>A</code> governs how the previous state is carried forward, and <code>B</code> determines how the current input enters the state. A and B are learned during training, but once learned they are shared across sequence positions.</p>
+<p>That means every token is processed using the same underlying state-transition and input-write rules, even though the state itself changes over time.</p>
+<div class="question-callout"><strong>What if the dynamics could depend on the token?</strong><p>Some inputs may call for retaining earlier context; others may need to update or replace it. Could the current representation influence the state-transition coefficients?</p></div>
+<p>We can imagine generating transition and input coefficients from the current input, but how should we parameterize them without making computation prohibitively expensive or state evolution poorly behaved?</p></section>
+<section class="article-section" id="parameter-options"><div class="question-number">02</div><h2>How Can We Parameterize Input-Dependent Dynamics?</h2>
+<h3>Option 1 — Generate a dense transition matrix</h3><p>Let the current token generate a transition matrix, <span class="equation-inline">\(A_t=f_A(x_t)\)</span>. This allows state coordinates to interact in a content-dependent way. But generating and applying a dense N×N transition at every position is expensive. Can we simplify its structure?</p>
+<h3>Option 2 — Generate a diagonal transition matrix</h3><p>Restrict the transition to diagonal form:</p><div class="equation">\[A_t=\operatorname{diag}(a_{t,1},\ldots,a_{t,N}).\]</div><p>Each state coordinate now has its own input-conditioned coefficient. This avoids dense matrix interactions and makes each coordinate's update simpler. Yet computational simplicity alone does not guarantee stable state evolution.</p>
+<p>For a scalar homogeneous update, <span class="equation-inline">\(h_t=a_t h_{t-1}\)</span>, repeated application gives <span class="equation-inline">\(h_t=(\prod_{k=1}^{t}a_k)h_0\)</span>. If the coefficient repeatedly has magnitude greater than one (for example, a constant <span class="equation-inline">\(|a|>1\)</span>), the state magnitude grows exponentially and can become unbounded: the recurrence is unstable. Conversely, coefficients near zero make stored information vanish rapidly. How might we constrain retention?</p>
+<h3>Option 3 — Use sigmoid-bounded retention</h3><p>One straightforward choice is to generate a scalar logit <span class="equation-inline">\(q_t\)</span> and set <span class="equation-inline">\(a_t=\sigma(q_t)\)</span>, ensuring <span class="equation-inline">\(0&lt;a_t&lt;1\)</span>. The homogeneous scalar transition then gives positive, non-amplifying retention:</p><ul><li><span class="equation-inline">\(a_t\approx0\)</span>: forget rapidly.</li><li><span class="equation-inline">\(a_t\approx1\)</span>: retain state for longer.</li><li>Intermediate values: gradual decay.</li></ul>
+<p>This is a valid input-dependent discrete parameterization. However, sigmoid gradients <span class="equation-inline">\(\sigma(q_t)(1-\sigma(q_t))\)</span> become small near 0 and 1. Learning retention values very close to 1—often needed for long memory—can therefore become difficult when logits saturate.</p>
+<div class="highlight-note"><strong>Can we parameterize decay another way?</strong><span>Rather than predict retention directly, let us represent it through a nonnegative decay rate:\(a=e^{-\lambda}\), with \(\lambda\geq0\). This gives \(0&lt;a\leq1\) without applying sigmoid directly to the retention coefficient.</span></div>
+<p>This exponential form leads naturally to continuous-time state dynamics: exponential decay appears when we evolve a linear dynamical system over a time interval.</p></section><section class="article-section" id="continuous"><div class="question-number">03</div><h2>What does a continuous-time SSM describe?</h2>
+<p>A linear state-space model describes how a latent state evolves under an input signal:</p><div class="equation">\[\frac{dh(t)}{dt}=Ah(t)+Bu(t),\qquad y(t)=Ch(t)+Du(t).\]</div>
+<p>The state stores a compact summary of history. Matrix A governs autonomous evolution, B controls how the input enters the state, C reads the state into an output, and D is a direct input-to-output skip.</p>
+<p>For constant input over an interval \(\Delta\), we derive the zero-order-hold (ZOH) discretization. ZOH means the sampled input is held fixed throughout one interval: \(u(s)=u_k\) for \(s\in[t_k,t_{k+1})\), where \(\Delta=t_{k+1}-t_k\).</p>
+<h3>Step 1 — Solve the linear differential equation</h3><p>For \(\dot h=Ah+Bu\), the variation-of-constants solution over one interval is</p><div class="equation">\[h(t_{k+1})=e^{A\Delta}h(t_k)+\int_{t_k}^{t_{k+1}}e^{A(t_{k+1}-s)}B u(s)\,ds.\]</div><p>The first term propagates the existing state. The integral accumulates the input's contribution, with earlier input contributions propagated forward through the dynamics.</p>
+<details class="derivation-toggle"><summary>Concerned about where this solution comes from? Expand the derivation</summary><div class="derivation-body"><p>Begin with the state equation and multiply both sides by the matrix integrating factor \(e^{-At}\):</p><div class="equation">\[e^{-At}\dot h(t)=e^{-At}Ah(t)+e^{-At}Bu(t).\]</div><p>Because A is constant, the product rule gives</p><div class="equation">\[\frac{d}{dt}\left(e^{-At}h(t)\right)=e^{-At}Bu(t).\]</div><p>Integrate from the start of the interval \(t_k\) to its end \(t_{k+1}\):</p><div class="equation">\[e^{-At_{k+1}}h(t_{k+1})-e^{-At_k}h(t_k)=\int_{t_k}^{t_{k+1}}e^{-As}Bu(s)\,ds.\]</div><p>Multiply by \(e^{At_{k+1}}\) and use the exponential identity \(e^{At_{k+1}}e^{-As}=e^{A(t_{k+1}-s)}\):</p><div class="equation">\[h(t_{k+1})=e^{A(t_{k+1}-t_k)}h(t_k)+\int_{t_k}^{t_{k+1}}e^{A(t_{k+1}-s)}Bu(s)\,ds.\]</div><p>Since \(t_{k+1}-t_k=\Delta\), this is exactly the variation-of-constants expression above.</p></div></details>
+<h3>Step 2 — Identify \(\bar A\)</h3><p>With no input, \(\dot h=Ah\), whose solution is \(h(t_{k+1})=e^{A\Delta}h(t_k)\). Thus</p><div class="equation">\[\boxed{\bar A=e^{A\Delta}}\]</div><p>The matrix exponential can be expanded as</p><div class="equation">\[e^{A\Delta}=I+A\Delta+\frac{A^2\Delta^2}{2!}+\frac{A^3\Delta^3}{3!}+\cdots.\]</div><p>So \(\bar A\) describes the state’s autonomous evolution across one sample interval.</p>
+<h3>Step 3 — Identify \(\bar B\) under ZOH</h3><p>Since \(u(s)=u_k\) is constant during the interval, factor it out of the integral:</p><div class="equation">\[h_{k+1}=e^{A\Delta}h_k+\left(\int_{t_k}^{t_{k+1}}e^{A(t_{k+1}-s)}B\,ds\right)u_k.\]</div><p>Use the substitution \(\tau=t_{k+1}-s\). The limits reverse (from \(\Delta\) to \(0\)), cancelling the negative differential, and the input integral becomes</p><div class="equation">\[\int_0^\Delta e^{A\tau}B\,d\tau.\]</div><p>Therefore</p><div class="equation">\[\boxed{\bar B=\int_0^\Delta e^{A\tau}B\,d\tau}\]</div><p>Integrating the exponential series gives another view:</p><div class="equation">\[\bar B=\left(\Delta I+\frac{A\Delta^2}{2!}+\frac{A^2\Delta^3}{3!}+\cdots\right)B.\]</div><p>If \(A\) is invertible, this is equivalently \(\bar B=A^{-1}(e^{A\Delta}-I)B\). The integral/series expression is safer as a general definition because it also applies when \(A\) is singular.</p>
+<h3>Step 4 — The sampled recurrence</h3><div class="equation">\[\boxed{h_{k+1}=\bar A h_k+\bar B u_k},\qquad y_k=Ch_k+Du_k.\]</div><p><strong>Interpretation:</strong> \(\bar A\) carries the previous memory forward; \(\bar B\) writes the held input into the state, accounting for how the dynamics act during the entire interval—not merely at its endpoint.</p>
+<p>This is the bridge: a continuous-time dynamical-system formulation yields a recurrence that can be evaluated on sampled sequence positions. In particular, the homogeneous transition is exponential: <span class="equation-inline">\(\bar A=e^{\Delta A}\)</span>. For negative diagonal decay rates in A and a positive step size Δ, each retention factor lies in <span class="equation-inline">\((0,1)\)</span>.</p>
+<h3 class="qa-question"><span class="qa-number">Q1.</span> Why do we require A to be negative for decay?</h3>
+<p>As the system advances over a positive interval Δ, we want the contribution of the previous state to attenuate rather than grow. With A&lt;0 and Δ&gt;0, the exponential transition is less than one:</p>
+<div class="equation">\[0&lt;e^{A\Delta}&lt;1\]</div>
+<p>A negative rate therefore produces decay; a positive rate would produce exponential amplification.</p>
+<h3 class="qa-question"><span class="qa-number">Q2.</span> A is learned—how do we keep it negative during training?</h3>
+<p>Directly optimizing A would not guarantee its sign. Instead, Mamba learns an unconstrained parameter <code>A_log</code> and transforms it:</p>
+<div class="equation">\[A=-\exp(A_{\log})\]</div>
+<ul><li><code>A_log</code> is learned through gradient descent.</li><li>Exponentiation gives a positive magnitude.</li><li>The minus sign guarantees A remains strictly negative by construction.</li></ul>
+<p class="qa-key"><strong>In short:</strong> learn the rate indirectly while enforcing decaying dynamics.</p>
+<h3 class="qa-question"><span class="qa-number">Q3.</span> If A defines the decay rate, what role does Δ play?</h3>
+<p>A describes decay per unit of continuous time. Δ specifies the interval over which that rate acts during a discrete update. Their product determines the effective decay:</p>
+<div class="equation">\[\bar A_t=e^{A\Delta_t}\]</div>
+<p>With a fixed Δ, each mode has a fixed retention factor across positions. To make retention adapt to the current token, Mamba makes the step size input-dependent.</p>
+<h3 class="qa-question"><span class="qa-number">Q4.</span> How is a positive, input-dependent step size produced?</h3>
+<p>A learned projection of the current token is passed through Softplus:</p>
+<div class="equation">\[\Delta_t=\operatorname{Softplus}(W_\Delta x_t+b_\Delta)\]</div>
+<p>Softplus maps any real-valued projection to a smooth, strictly positive value. It is unbounded above, so Δₜ is <strong>not</strong> constrained to (0,1); it represents a positive interval, not the retention factor.</p>
+<figure class="softplus-figure" role="img" aria-label="Softplus curve y equals log of one plus exponential x. It is smooth, always positive, approaches zero for strongly negative x, and grows approximately linearly for positive x.">
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs><linearGradient id="softplusLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D946EF"/><stop offset="55%" stop-color="#6366F1"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+ <line x1="70" y1="245" x2="608" y2="245" stroke="#6b7280" stroke-width="1.5"/><line x1="70" y1="245" x2="70" y2="17" stroke="#6b7280" stroke-width="1.5"/>
+ <path d="M 70.0,244.7 L 72.6,244.7 L 75.3,244.7 L 78.0,244.7 L 80.6,244.7 L 83.2,244.7 L 85.9,244.6 L 88.5,244.6 L 91.2,244.6 L 93.9,244.6 L 96.5,244.6 L 99.1,244.5 L 101.8,244.5 L 104.5,244.5 L 107.1,244.5 L 109.8,244.4 L 112.4,244.4 L 115.0,244.4 L 117.7,244.3 L 120.4,244.3 L 123.0,244.3 L 125.6,244.2 L 128.3,244.2 L 130.9,244.2 L 133.6,244.1 L 136.2,244.1 L 138.9,244.0 L 141.6,244.0 L 144.2,243.9 L 146.9,243.9 L 149.5,243.8 L 152.1,243.7 L 154.8,243.7 L 157.4,243.6 L 160.1,243.6 L 162.8,243.5 L 165.4,243.4 L 168.1,243.3 L 170.7,243.2 L 173.4,243.1 L 176.0,243.1 L 178.6,243.0 L 181.3,242.9 L 183.9,242.8 L 186.6,242.6 L 189.2,242.5 L 191.9,242.4 L 194.6,242.3 L 197.2,242.1 L 199.9,242.0 L 202.5,241.8 L 205.2,241.7 L 207.8,241.5 L 210.5,241.4 L 213.1,241.2 L 215.8,241.0 L 218.4,240.8 L 221.1,240.6 L 223.7,240.4 L 226.4,240.2 L 229.0,239.9 L 231.7,239.7 L 234.3,239.4 L 236.9,239.2 L 239.6,238.9 L 242.2,238.6 L 244.9,238.3 L 247.6,238.0 L 250.2,237.6 L 252.9,237.3 L 255.5,236.9 L 258.1,236.6 L 260.8,236.2 L 263.4,235.8 L 266.1,235.4 L 268.8,234.9 L 271.4,234.5 L 274.1,234.0 L 276.7,233.5 L 279.4,233.0 L 282.0,232.5 L 284.6,231.9 L 287.3,231.4 L 290.0,230.8 L 292.6,230.2 L 295.2,229.5 L 297.9,228.9 L 300.5,228.2 L 303.2,227.5 L 305.9,226.8 L 308.5,226.0 L 311.1,225.3 L 313.8,224.5 L 316.5,223.7 L 319.1,222.8 L 321.8,222.0 L 324.4,221.1 L 327.1,220.2 L 329.7,219.2 L 332.4,218.3 L 335.0,217.3 L 337.6,216.3 L 340.3,215.2 L 342.9,214.2 L 345.6,213.1 L 348.2,212.0 L 350.9,210.8 L 353.5,209.7 L 356.2,208.5 L 358.9,207.3 L 361.5,206.0 L 364.1,204.8 L 366.8,203.5 L 369.5,202.2 L 372.1,200.9 L 374.8,199.5 L 377.4,198.2 L 380.0,196.8 L 382.7,195.4 L 385.3,193.9 L 388.0,192.5 L 390.6,191.0 L 393.3,189.5 L 395.9,188.0 L 398.6,186.5 L 401.2,184.9 L 403.9,183.4 L 406.6,181.8 L 409.2,180.2 L 411.9,178.6 L 414.5,176.9 L 417.2,175.3 L 419.8,173.6 L 422.5,172.0 L 425.1,170.3 L 427.8,168.6 L 430.4,166.9 L 433.0,165.2 L 435.7,163.4 L 438.4,161.7 L 441.0,159.9 L 443.6,158.2 L 446.3,156.4 L 449.0,154.6 L 451.6,152.8 L 454.2,151.0 L 456.9,149.2 L 459.6,147.4 L 462.2,145.5 L 464.9,143.7 L 467.5,141.8 L 470.1,140.0 L 472.8,138.1 L 475.4,136.3 L 478.1,134.4 L 480.8,132.5 L 483.4,130.6 L 486.0,128.8 L 488.7,126.9 L 491.4,125.0 L 494.0,123.1 L 496.7,121.1 L 499.3,119.2 L 502.0,117.3 L 504.6,115.4 L 507.2,113.5 L 509.9,111.6 L 512.5,109.6 L 515.2,107.7 L 517.8,105.7 L 520.5,103.8 L 523.2,101.9 L 525.8,99.9 L 528.5,98.0 L 531.1,96.0 L 533.8,94.1 L 536.4,92.1 L 539.0,90.2 L 541.7,88.2 L 544.3,86.2 L 547.0,84.3 L 549.7,82.3 L 552.3,80.3 L 555.0,78.4 L 557.6,76.4 L 560.2,74.4 L 562.9,72.5 L 565.5,70.5 L 568.2,68.5 L 570.8,66.5 L 573.5,64.6 L 576.2,62.6 L 578.8,60.6 L 581.5,58.6 L 584.1,56.6 L 586.8,54.7 L 589.4,52.7 L 592.0,50.7 L 594.7,48.7 L 597.3,46.7 L 600.0,44.7" fill="none" stroke="url(#softplusLine)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#64748b" font-size="13" font-family="Inter,Arial,sans-serif"><text x="62" y="267" text-anchor="end">-5</text><text x="202.5" y="267" text-anchor="middle">−2.5</text><text x="335.0" y="267" text-anchor="middle">0</text><text x="467.5" y="267" text-anchor="middle">2.5</text><text x="600" y="267" text-anchor="middle">5</text><text x="58" y="29" text-anchor="end">5.5</text><text x="607" y="249">z</text><text x="65" y="13" text-anchor="end">Softplus(z)</text></g>
+</svg><figcaption>Softplus smoothly maps any real-valued input to a positive value.</figcaption></figure>
+<ul><li>For strongly negative inputs, Softplus approaches zero while remaining positive.</li><li>Near zero, it transitions smoothly.</li><li>For positive inputs, it grows approximately linearly.</li></ul>
+<h3 class="qa-question"><span class="qa-number">Q5.</span> What does changing Δₜ do to retention?</h3>
+<p>Retention is determined by the product <strong>AΔₜ</strong>: A sets each mode’s underlying decay rate (timescale), while Δₜ controls the effective interval over which that rate acts. For a fixed negative A:</p>
+<ul><li><strong>Smaller Δₜ:</strong> AΔₜ is closer to zero, so retention is closer to 1 and more of the previous state survives.</li><li><strong>Larger Δₜ:</strong> AΔₜ becomes more negative, so retention moves closer to 0 and the previous state is attenuated more strongly.</li></ul>
+<h3 class="qa-question"><span class="qa-number">Q6.</span> Where does selectivity enter?</h3>
+<p>Since Δₜ is generated from the current token, different tokens can induce different effective intervals and therefore different retention factors:</p>
+<div class="equation">\[x_t\;\longrightarrow\;\Delta_t\;\longrightarrow\;\bar A_t=e^{A\Delta_t}\]</div>
+<p>The model learns when to preserve more of its previous state and when to attenuate it. This behavior is learned from data—not a hand-coded semantic rule.</p>
+<div class="highlight-note"><strong>KEEP THE THREE ROLES SEPARATE</strong><span><b>A</b> is a learned negative base decay rate; <b>Δₜ</b> is a positive, input-conditioned interval; <b>Āₜ=e^(AΔₜ)</b> is the resulting discrete retention in (0,1). This describes the homogeneous transition contribution; the full state update also writes new input through the discretized B term.</span></div>
+<div class="highlight-note"><strong>IMPORTANT DISTINCTION</strong><span>The model is not continuously updating its weights in physical time. Its hidden state advances at discrete token steps; continuous time is the dynamical formulation used to derive the discretized system.</span></div>
+</section>
+<section class="article-section mamba-overview" id="block-overview">
+<div class="question-number">BLOCK MAP</div><h2>The complete Mamba-1 block, at a glance</h2>
+<p>Now that we have derived continuous dynamics, discretization, and input-conditioned parameter generation, connect those ideas to the full implementation. Keep this full-block map as the anchor; its six numbered stages are unpacked below with one consistent worked tensor example.</p>
+<figure class="mamba-figure"><img src="mamba-overview-anchor.webp" alt="Mamba-1 overview: expansion, split into u and z, causal depthwise convolution, parameter generation, selective SSM, D skip from processed u, SiLU gate from z, and output projection."><figcaption>Overview: the <em>u</em> branch performs local and state-space temporal processing; <em>z</em> supplies a separate multiplicative gate. The learned skip D multiplies the processed u signal—not z.</figcaption></figure>
+<div class="mamba-example-banner"><strong>One running example · defaults retained</strong><p>We choose illustrative tensor dimensions (not model-quality hyperparameters): <code>B=2</code>, <code>L=6</code>, <code>D=32</code>, <code>E=2</code>, <code>N=4</code>. With the usual Mamba-1 default rank rule <code>r=ceil(D/16)</code>, this gives <code>r=2</code> and <code>H=E·D=64</code>.</p><div class="mamba-dim-chips"><span><b>B</b> 2 sequences</span><span><b>L</b> 6 tokens each</span><span><b>D</b> 32 model features</span><span><b>E</b> 2 expansion</span><span><b>H</b> 64 inner channels</span><span><b>N</b> 4 state units/channel</span><span><b>r</b> 2 low-rank Δ</span></div></div>
+<div class="mamba-stage-grid">
+<article class="mamba-stage"><div class="stage-head"><span>1</span><h3>Expansion &amp; split</h3></div><p>Input <code>x</code> has shape <code>[B,L,D]=[2,6,32]</code>. The linear <code>in_proj</code> maps each token from 32 to <code>2H=128</code> features.</p><div class="stage-eq">[2, 6, 32] → [2, 6, 128]</div><p>Split the last axis evenly: <code>u,z</code> each become <code>[2,6,64]</code>. Here <b>H=64 is the inner width / expanded channel count</b>, and the split is <code>2H → H+H</code>.</p><p class="stage-note">u = SSM branch · z = gate branch</p><details class="stage-code"><summary>Code · project and split</summary><pre><code>H = expand * D                 # default expand = 2
+xz = in_proj(x)                # [B,L,D] → [B,L,2H]
+u, z = xz.chunk(2, dim=-1)    # each [B,L,H]</code></pre></details></article>
+<article class="mamba-stage"><div class="stage-head"><span>2</span><h3>Causal convolution</h3></div><p>The <code>u</code> branch is transposed to channel-first layout for a depthwise causal Conv1D (commonly kernel size <code>k=4</code>), then SiLU is applied.</p><div class="stage-eq">[B,H,L] = [2,64,6]</div><p>Depthwise means each of the 64 channels has its own temporal filter; causal padding ensures position <code>t</code> only sees current/past positions. Return to <code>[B,L,H]</code>.</p><div class="stage-eq">u′ : [2,6,64]</div><p class="stage-note">u′ is the processed signal. It feeds x_proj and the D skip; raw u is not mislabeled as u′.</p><details class="stage-code"><summary>Code · local causal mixing</summary><pre><code>u = u.transpose(1, 2)           # [B,H,L]
+u = causal_conv1d(u)           # depthwise, causal
+u = silu(u)
+u_prime = u.transpose(1, 2)     # [B,L,H]</code></pre></details></article>
+<article class="mamba-stage"><div class="stage-head"><span>3</span><h3>Parameter generation</h3></div><p>At every batch item and timestep, <code>x_proj</code> maps the 64 processed features to <code>r+2N=2+8=10</code> values.</p><div class="stage-eq">[2,6,64] → [2,6,10]</div><p>Split the final dimension:</p><div class="stage-eq">Δlow : [2,6,2]<br>Bₜ : [2,6,4]<br>Cₜ : [2,6,4]</div><p><code>Bₜ</code> supplies input-write coefficients; <code>Cₜ</code> supplies state-readout coefficients. In Mamba-1 these are token-dependent and shared/broadcast over inner channels H.</p><details class="stage-code"><summary>Code · project and split r + 2N</summary><pre><code>params = x_proj(u_prime)        # [B,L,H] → [B,L,r+2N]
+dt_low, B_t, C_t = split(params, [r,N,N], dim=-1)</code></pre></details></article>
+<article class="mamba-stage"><div class="stage-head"><span>4</span><h3>Low-rank Δ → inner width</h3></div><p><code>dt_proj</code> expands each two-dimensional low-rank vector to 64 channel-specific values, then softplus makes the time steps positive.</p><div class="stage-eq">[2,6,2] → [2,6,64]<br>Δₜ = softplus(dt_proj(Δlow))</div><p>Thus <code>Δₜ</code> has shape <code>[B,L,H]=[2,6,64]</code>. Each expanded channel can have its own input-conditioned step size at each token.</p><p class="stage-note">r is a bottleneck rank, not a state size. Default heuristic: ceil(D/16); here ceil(32/16)=2.</p><details class="stage-code"><summary>Code · map low-rank Δ to H channels</summary><pre><code>dt_logits = dt_proj(dt_low)       # learned projection: [B,L,r] → [B,L,H]
+delta = softplus(dt_logits)      # enforce Δₜ > 0, elementwise</code></pre><p><code>dt_proj</code> is learned; Softplus is the fixed nonlinear constraint that turns its real-valued logits into positive step sizes. Δ is not itself a retention coefficient.</p></details></article>
+<article class="mamba-stage"><div class="stage-head"><span>5</span><h3>Selective SSM scan</h3></div><p>Learned structured <code>A</code> has shape <code>[H,N]=[64,4]</code>; commonly <code>A=−exp(A_log)</code>. For each batch/channel, the recurrent state has four memory coordinates.</p><div class="stage-eq">state s : [B,H,N] = [2,64,4]</div><p>Per timestep, discretize and update (broadcast Bₜ across H):</p><div class="stage-eq">Āₜ = exp(Δₜ ⊙ A)<br>B̄ₜ,ₕ,ₙ ≈ Δₜ,ₕ Bₜ,ₙ<br>sₜ,ₕ,ₙ = Āₜ,ₕ,ₙ sₜ₋₁,ₕ,ₙ + B̄ₜ,ₕ,ₙ u′ₜ,ₕ<br>qₜ,ₕ = Σₙ Cₜ,ₙ sₜ,ₕ,ₙ</div><p>The reference Mamba-1 scan uses the efficient input-coefficient approximation <code>B̄ₜ≈ΔₜBₜ</code> (not exact ZOH). The scan output <code>q</code> is <code>[2,6,64]</code>.</p><details class="stage-code"><summary>Code · constrain A and apply the recurrence</summary><pre><code>A_log = nn.Parameter(A_log_init)       # unconstrained, learned
+A = -torch.exp(A_log)                 # guarantees negative decay rates
+
+a_bar = torch.exp(delta_t[..., None] * A)  # retention in (0,1)
+b_bar = delta_t[..., None] * B_t[:,t,None,:] # Mamba-1 efficient approx.
+state = a_bar * state + b_bar * u_prime[:,t,:,None]
+q_t = (C_t[:,t,None,:] * state).sum(-1)</code></pre><p>Gradient descent updates <code>A_log</code>; the negative-exponential transform is applied to obtain A, so A remains negative by construction. The retention <code>a_bar</code> then depends jointly on this base rate and the current positive Δ.</p></details></article>
+<article class="mamba-stage"><div class="stage-head"><span>6</span><h3>Skip, gate &amp; project</h3></div><p>The learned channelwise skip vector <code>Dskip</code> has shape <code>[H]=[64]</code> and multiplies the processed SSM input <code>u′</code>.</p><div class="stage-eq">vₜ = qₜ + Dskip ⊙ u′ₜ<br>gₜ = SiLU(zₜ)<br>wₜ = vₜ ⊙ gₜ</div><p>Both <code>v</code> and <code>g</code> are <code>[2,6,64]</code>. The final <code>out_proj</code> maps 64 inner features back to the model width 32.</p><div class="stage-eq">[2,6,64] → [2,6,32]</div><p class="stage-note">Block output shape matches input: [B,L,D]. (Any outer residual is handled by the surrounding block/model design.)</p><details class="stage-code"><summary>Code · skip, gate and output projection</summary><pre><code>v = q + D_skip * u_prime
+w = v * silu(z)
+y = out_proj(w)                # [B,L,H] → [B,L,D]</code></pre></details></article>
+</div>
+<div class="mamba-shape-summary"><strong>Shape ledger</strong><code>x [2,6,32] → in_proj [2,6,128] → split u,z [2,6,64] → u′ [2,6,64] → x_proj [2,6,10] → Δlow [2,6,2], Bₜ/Cₜ [2,6,4] → Δ [2,6,64] → scan q [2,6,64] → gate [2,6,64] → out [2,6,32]</code></div>
+</section>
+
+<section class="article-section" id="scan-recursive"><div class="question-number">05</div><h2>How does the selective scan evolve state? — Recursive implementation</h2>
+<p>Conceptually, after discretization the state for each inner channel and state coordinate follows:</p><div class="equation">\[h_{t,d}=\bar A_{t,d}\odot h_{t-1,d}+\bar B_{t,d}\odot u_{t,d}.\]</div><p>The state tensor is organized as \((b,H,N)\). The readout contracts the state dimension using the token-conditioned C and adds the channelwise skip:</p><div class="equation">\[y_{t,d}=C_t^T h_{t,d}+D_d u_{t,d}.\]</div>
+<p>A straightforward loop expresses the dependency clearly:</p><div class="equation"><code>for t in range(L):
+    state = A_bar[t] * state + B_bar[t] * u[t]
+    y[t] = sum(C_t[t] * state, state_dim) + D * u[t]</code></div>
+<p>This is the <strong>recursive (sequential) implementation</strong>: each update consumes the state produced by the previous time step. It is easy to understand, but the dependency chain limits parallelism across sequence positions. The real selective scan uses fused, memory-aware kernels and scan techniques to compute the recurrence efficiently on GPUs; it is not simply Python looping over every token.</p></section>
+<section class="article-section" id="scan-parallel"><div class="question-number">06</div><h2>How do we avoid the sequential dependency? — Parallel scan</h2><div class="question-callout"><strong>Why scan?</strong><p>The recurrence has a dependency across positions, but its structured affine updates can be composed with associative scan methods, enabling efficient parallel computation.</p></div>
+<div class="code-color-key" aria-label="Code color legend"><strong>Code color key</strong><span><i class="swatch kw"></i> control / keywords</span><span><i class="swatch fn"></i> operations / functions</span><span><i class="swatch num"></i> numeric values</span><span><i class="swatch comment"></i> comments</span><span><i class="swatch var"></i> tensors / variables</span></div>
+<div class="scan-main-content">
+<h3>1. The recurrence is a sequence of input-conditioned affine maps</h3>
+<p>After discretization, each token position contributes a map from the incoming state to the outgoing state. For one channel/state coordinate, write the update as \(h_t=a_t h_{t-1}+b_t\), where \(a_t=\bar A_t\) and \(b_t=\bar B_t u_t\). The coefficients vary with the token through \(\Delta_t,B_t,C_t\); this is what makes the scan <em>selective</em>.</p>
+<figure class="scan-figure">
+<svg viewBox="0 0 900 220" role="img" aria-label="Sequential state recurrence: each token-conditioned affine map consumes the prior state and produces the next state">
+<defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<text x="22" y="28" class="fig-label">CAUSAL RECURRENCE (DEPENDENCY CHAIN)</text>
+<g class="fig-state"><rect x="25" y="72" width="105" height="62" rx="12"/><text x="77" y="108" text-anchor="middle">h₀</text></g>
+<g class="fig-map"><rect x="170" y="62" width="130" height="82" rx="12"/><text x="235" y="94" text-anchor="middle">map 1</text><text x="235" y="119" text-anchor="middle">a₁h + b₁</text></g>
+<g class="fig-map"><rect x="365" y="62" width="130" height="82" rx="12"/><text x="430" y="94" text-anchor="middle">map 2</text><text x="430" y="119" text-anchor="middle">a₂h + b₂</text></g>
+<g class="fig-map"><rect x="560" y="62" width="130" height="82" rx="12"/><text x="625" y="94" text-anchor="middle">map 3</text><text x="625" y="119" text-anchor="middle">a₃h + b₃</text></g>
+<g class="fig-state"><rect x="755" y="72" width="115" height="62" rx="12"/><text x="812" y="108" text-anchor="middle">h₃</text></g>
+<g class="fig-arrow"><path d="M130 103H165 M300 103H360 M495 103H555 M690 103H750" /></g>
+<text x="235" y="174" text-anchor="middle" class="fig-sub">token 1</text><text x="430" y="174" text-anchor="middle" class="fig-sub">token 2</text><text x="625" y="174" text-anchor="middle" class="fig-sub">token 3</text>
+<text x="450" y="207" text-anchor="middle" class="fig-sub">Each step needs the previous state → a serial dependency if evaluated naively.</text>
+</svg><figcaption>Figure 1. The ordinary recurrence is causal and easy to express, but its direct evaluation forms a length-L dependency chain.</figcaption></figure>
+<h3>2. The key: affine maps compose into another affine map</h3>
+<p>Represent a segment by a pair \((a,b)\), meaning \(F(h)=ah+b\). If segment 1 is followed by segment 2, then:</p><div class="equation">\[F_2(F_1(h))=a_2(a_1h+b_1)+b_2=(a_2a_1)h+(a_2b_1+b_2).\]</div>
+<p>Thus the combined segment is represented by \((a_2a_1,\ a_2b_1+b_2)\). This pair-composition is associative (though not generally commutative): grouping can change, order cannot.</p>
+<figure class="scan-figure"><svg viewBox="0 0 900 270" role="img" aria-label="Ordered affine-map composition: F1 and F2 combine, then F3 combines with that to produce one aggregate map">
+<text x="22" y="28" class="fig-label">REDUCTION: ONE AGGREGATE MAP</text>
+<g class="fig-map"><rect x="45" y="52" width="160" height="58" rx="10"/><text x="125" y="87" text-anchor="middle">F₁ = (a₁,b₁)</text><rect x="255" y="52" width="160" height="58" rx="10"/><text x="335" y="87" text-anchor="middle">F₂ = (a₂,b₂)</text><rect x="675" y="52" width="160" height="58" rx="10"/><text x="755" y="87" text-anchor="middle">F₃ = (a₃,b₃)</text></g>
+<g class="fig-arrow"><path d="M125 112V137H335V112 M335 137V153 M415 181H665 M755 112V153"/></g>
+<g class="fig-combo"><rect x="215" y="153" width="200" height="58" rx="10"/><text x="315" y="177" text-anchor="middle">F₂ ∘ F₁</text><text x="315" y="198" text-anchor="middle">(a₂a₁, a₂b₁+b₂)</text><rect x="665" y="153" width="190" height="58" rx="10"/><text x="760" y="177" text-anchor="middle">F₃ ∘ F₂ ∘ F₁</text><text x="760" y="198" text-anchor="middle">one aggregate map</text></g>
+<text x="450" y="250" text-anchor="middle" class="fig-sub">Composition changes grouping—not chronological order—and returns only the total map.</text></svg><figcaption>This is a reduction: it composes the whole sequence into one map. It does not yet produce the prefix map at every position.</figcaption></figure>
+<h3>3. From chain to parallel prefix scan</h3>
+<p><strong>Why every prefix?</strong></p><ul><li>Each sequence position has its own hidden representation, which the next layer consumes.</li><li>Keeping only the final state would discard those position-wise outputs.</li><li>So we need every prefix map \(P_t=F_t\circ\cdots\circ F_1\), not just one map for the full sequence.</li></ul><p class="scan-note"><strong>Notation:</strong> \(\circ\) means function composition: \(F_2\circ F_1\) applies \(F_1\) first, then \(F_2\).</p><p><strong>How scan computes them:</strong></p><ul><li>Reuse shared compositions of adjacent maps and progressively larger spans.</li><li>Propagate summaries so every prefix is obtained.</li><li>Ideal work-efficient scan: \(O(L)\) work and \(O(\log L)\) dependency depth (for fixed per-position state dimensions).</li></ul>
+<figure class="scan-figure"><svg viewBox="0 0 900 300" role="img" aria-label="Four input affine maps and four prefix outputs, from F1 through F4 composed with F3 composed with F2 composed with F1">
+<text x="22" y="28" class="fig-label">PREFIX SCAN: ALL POSITION-WISE PREFIXES</text>
+<g class="fig-map"><rect x="35" y="55" width="175" height="52" rx="9"/><text x="122" y="86" text-anchor="middle">F₁</text><rect x="245" y="55" width="175" height="52" rx="9"/><text x="332" y="86" text-anchor="middle">F₂</text><rect x="455" y="55" width="175" height="52" rx="9"/><text x="542" y="86" text-anchor="middle">F₃</text><rect x="665" y="55" width="175" height="52" rx="9"/><text x="752" y="86" text-anchor="middle">F₄</text></g>
+<g class="fig-arrow"><path d="M122 108V145 M332 108V145 M542 108V145 M752 108V145"/></g>
+<g class="fig-combo"><rect x="25" y="145" width="195" height="78" rx="9"/><text x="122" y="174" text-anchor="middle">P₁ = F₁</text><text x="122" y="199" text-anchor="middle">state at position 1</text><rect x="235" y="145" width="195" height="78" rx="9"/><text x="332" y="174" text-anchor="middle">P₂ = F₂ ∘ F₁</text><text x="332" y="199" text-anchor="middle">state at position 2</text><rect x="445" y="145" width="195" height="78" rx="9"/><text x="542" y="174" text-anchor="middle">P₃ = F₃ ∘ F₂ ∘ F₁</text><text x="542" y="199" text-anchor="middle">state at position 3</text><rect x="655" y="145" width="195" height="78" rx="9"/><text x="752" y="174" text-anchor="middle">P₄ = F₄ ∘ … ∘ F₁</text><text x="752" y="199" text-anchor="middle">state at position 4</text></g>
+<text x="450" y="270" text-anchor="middle" class="fig-sub">A prefix-scan schedule shares intermediate work to produce every Pₜ—not only P₄.</text></svg><figcaption>Conceptual output view: scan returns one ordered prefix composition per position. Parallel implementations organize intermediate combinations as a tree/chunk schedule.</figcaption></figure>
+<div class="scan-callout"><strong>Training vs. decoding</strong><p>For a known full sequence (training or non-streaming prompt prefill), scan can compute position-wise states in parallel. During streaming/autoregressive generation, the next token is not yet available, so decoding remains token-by-token; Mamba carries its compact recurrent state forward.</p></div>
+<h3>4. What parallelism do we actually get?</h3><ul>
+<li><strong>Direct recurrence:</strong> does \(O(LHN)\) arithmetic work, but positions depend one after another—span \(O(L)\).</li>
+<li><strong>Associative scan:</strong> can keep work at \(O(LHN)\) while reducing ideal span to \(O(\log L)\).</li>
+<li><strong>Compared with full self-attention:</strong> pairwise attention is typically \(O(L^2D)\); recurrent SSM scan is linear in sequence length for fixed H and N.</li></ul>
+<h3>When can the sequence be parallelized?</h3><ul>
+<li><strong>Training and prompt prefill:</strong> the input sequence is already known, so scan can compute its state sequence in parallel.</li>
+<li><strong>Streaming / autoregressive decoding:</strong> Inputs or generated tokens arrive sequentially, so future tokens are unavailable. Mamba carries a fixed-size recurrent state forward rather than maintaining a growing K/V cache and repeatedly processing the prefix. Scan parallelism can still be used within an already available chunk, without violating causality.</li></ul>
+<div class="scan-callout"><strong>Keep the distinction clear</strong><p>Parallel scan speeds up state computation over a known sequence. It does not remove autoregressive dependence between newly generated tokens. Mamba’s compact carried state helps decode; scan parallelism helps training and prefill.</p></div></div></section>
+<section class="article-section closing-section" id="implementation-motivation">
+<div class="question-number">07</div>
+<h2>Walking Through the Original Mamba Implementation</h2>
+<p>We now walk through the original Mamba implementation to reinforce the core ideas introduced in this tutorial and understand how they come together in practice. By tracing the original code, we connect the conceptual architecture to its actual implementation.</p>
+</section>
+<section class="mamba-code-cta" aria-label="Continue to original implementation walkthrough">
+<div>
+<div class="cta-kicker">Final step · Original repository</div>
+<h2>Explore the <span>implementation</span></h2>
+<p>Follow the original Mamba-1 implementation from input projections and tensor shapes through selective parameter generation, recurrence, and the hardware-aware scan.</p>
+<a class="cta-button" href="mamba-codewalk.html">Open the Code Walkthrough&nbsp; →</a>
+</div>
+<a class="cta-art" href="mamba-codewalk.html" aria-label="Open the original Mamba implementation code walkthrough">
+<div class="code-card">
+<b>mamba.py</b><br><i>u, z</i> = in_proj(x).chunk(2)<br>
+u = causal_conv(u)<br>
+y = selective_scan(u, …)<br>
+<b>GPU</b> · fused scan<br><small>Click to inspect the code →</small>
+</div>
+</a>
+</section>
+<nav class="article-footer-nav"><a href="backbones.html">← BACK TO BACKBONES</a></nav></main><script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$','$']], displayMath: [['\\[', '\\]'], ['$$','$$']] } };</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script><script defer src="mamba.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/one-dark.min.css">
+<style id="voctramind-semantic-python-theme">
+/* Source-editor inspired semantic Python colors: black canvas, coral keywords, cyan functions, yellow strings. */
+.equation:has(> code){background:#0d0f13!important;border:1px solid #282d38!important;border-left:4px solid #d32dff!important;border-radius:10px;box-shadow:0 12px 30px rgba(5,5,12,.22)}
+.equation:has(> code)>code{background:transparent!important;color:#e8eaf2!important}
+.equation code .hljs-keyword,.equation code .hljs-literal{color:#f08080!important;font-weight:600}
+.equation code .hljs-string,.equation code .hljs-doctag{color:#8be9fd!important}
+.equation code .hljs-title.function_,.equation code .hljs-title,.equation code .hljs-built_in{color:#69b7ff!important}
+.equation code .hljs-comment{color:#9298a7!important;font-style:italic}
+.equation code .hljs-number{color:#c7a5ff!important}
+.equation code .hljs-operator,.equation code .hljs-punctuation{color:#d8dce8!important}
+.equation code .hljs-params,.equation code .hljs-variable,.equation code .hljs-property{color:#e8eaf2!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/python.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.equation > code').forEach(el=>{const raw=el.textContent;el.textContent=raw;el.classList.add('language-python');hljs.highlightElement(el);});});</script></body></html>

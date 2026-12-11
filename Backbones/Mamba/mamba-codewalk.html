@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mamba Code Walk — VoctraMind</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><style>
+:root{--mag:#d32dff;--vio:#6d65ff;--cyan:#19cfff;--ink:#080910;--muted:#5d607b;--line:#e5e4f5}*{box-sizing:border-box}body{margin:0;background:linear-gradient(130deg,#fff 0%,#fbf8ff 55%,#f1fcff 100%);color:var(--ink);font:15px/1.65 Inter,system-ui,sans-serif}.wrap{max-width:1440px;margin:auto;padding:26px 24px 60px}.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;font-weight:700;letter-spacing:.12em}.nav a{color:#6554e8}.hero{padding:32px 0 25px}.kicker,.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#6554e8;font-weight:700}.hero h1{font:600 clamp(2rem,4vw,3.4rem)/1.1 'Source Serif 4',serif;margin:.4rem 0}.hero h1 span{background:linear-gradient(90deg,var(--mag),var(--vio),var(--cyan));background-clip:text;color:transparent}.hero p{max-width:800px;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:22px;align-items:start}.source-pane{min-width:0}.source-block{background:#080910;border:1px solid #29203f;border-radius:14px;overflow:hidden;margin:0 0 18px;box-shadow:0 12px 30px rgba(30,25,75,.08);scroll-margin-top:18px}.block-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#11121d;color:#f1f2ff;font-weight:600;border-bottom:1px solid #393a68}.block-head>span{color:#a6a1ff;font-weight:800}.focus{margin-left:auto;border:1px solid #6264a1;background:transparent;color:#dce1ff;border-radius:7px;padding:5px 9px;cursor:pointer;font:inherit;font-size:.75rem}.source-code{margin:0;padding:14px 0;overflow-x:auto;color:#f1f2ff;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4}.source-code code{display:block}.ln{display:inline-block;width:48px;padding-right:12px;text-align:right;color:#77758f;user-select:none;border-right:1px solid #34365e;margin-right:14px}.src{color:#f0efff}.source-block.active{outline:2px solid #8278ff;outline-offset:2px}.explain-pane{position:sticky;top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 40px rgba(54,45,125,.07)}.explain-pane h2{font:600 1.65rem/1.2 'Source Serif 4',serif;margin:.45rem 0 1rem}.explain-pane p{color:var(--muted)}.note{background:linear-gradient(120deg,rgba(211,45,255,.07),rgba(25,207,255,.08));border:1px solid #e8e3ff;border-radius:12px;padding:15px;margin-top:22px}.note p{margin:.4rem 0 0}.navexp{display:flex;justify-content:space-between;gap:8px;margin-top:22px}.navexp button{border:1px solid #dcd9ff;background:#fff;color:#6554e8;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:600}.navexp button:disabled{opacity:.35;cursor:default}.bottom{padding:28px 0}.bottom a{color:#6554e8;font-weight:600}@media(max-width:900px){.workspace{grid-template-columns:1fr}.explain-pane{position:relative;top:auto;grid-row:1}.source-code{font-size:11.5px}.wrap{padding:18px 12px}}
+</style>
+<style>
+/* VoctraMind neon source palette and readable two-pane proportions */
+.workspace{grid-template-columns:minmax(0,1.12fr) minmax(430px,.88fr);gap:28px}
+.explain-pane{padding:34px 36px;min-height:460px;max-height:calc(100vh - 36px);overflow:auto}
+.explain-pane h2{font-size:clamp(1.75rem,2.1vw,2.25rem);margin:.55rem 0 1.25rem}
+.explain-pane p{font-size:1.04rem;line-height:1.8;color:#444766;margin:0 0 1.05rem}
+.explain-pane .note{padding:20px 22px;margin-top:28px;font-size:1rem;line-height:1.75}
+.explain-pane .note strong{color:#6d65ff;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.explain-pane .navexp{margin-top:30px}
+.source-code{font-size:13.5px;line-height:1.72;color:#e8eaff}
+.src{color:#e8eaff}.tok-keyword{color:#ff79c6;font-weight:600}.tok-function{color:#72e6ff}.tok-string{color:#f1fa8c}.tok-comment{color:#8e9ac7;font-style:italic}.tok-number{color:#bd93f9}
+.source-block.active{outline:2px solid #19cfff;box-shadow:0 0 0 4px rgba(25,207,255,.10)}
+.block-head>span{color:#19cfff}.focus{border-color:#6d65ff;color:#a8f2ff}.focus:hover{background:linear-gradient(90deg,rgba(211,45,255,.18),rgba(25,207,255,.15))}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) minmax(340px,.8fr);gap:18px}.explain-pane{padding:24px}}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.explain-pane{grid-row:1;max-height:none;padding:24px}.source-code{font-size:12.5px}}
+</style>
+<style id="source-code-neon-final">
+.source-pane,.source-block pre.source-code{background:#080a0f!important;color:#f1f3ff!important}
+.source-code{color:#f1f3ff!important;font-size:13.5px!important;line-height:1.78!important}
+.src{color:#f1f3ff!important}.tok-keyword{color:#ff5bd6!important;font-weight:650}.tok-function{color:#63e8ff!important}.tok-string{color:#f6f98a!important}.tok-comment{color:#929bb5!important;font-style:italic}.tok-number{color:#c5a3ff!important}
+.explain-pane{min-width:0;padding:clamp(24px,3vw,42px)!important;font-size:clamp(16px,1.15vw,18px)!important;line-height:1.8!important}
+.explain-pane h2,.explain-pane h3{line-height:1.3;margin-bottom:18px}.explain-pane p,.explain-pane li{margin-bottom:14px}
+.workspace{grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)!important;gap:26px!important}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr!important}.explain-pane{padding:24px!important}}
+</style><style id="proper-source-walkthrough">
+.walkthrough{color:#373b56;font-size:1rem;line-height:1.78}.walkthrough h3{font:700 1.08rem/1.3 Inter,system-ui,sans-serif;color:#16182b;margin:1.5rem 0 .55rem}.walkthrough p{font-size:1rem!important;line-height:1.78!important;color:#414560!important}.walkthrough ul{padding-left:1.25rem;margin:.6rem 0 1.2rem}.walkthrough li{margin:.62rem 0;line-height:1.72}.walkthrough code{background:#f0edff;border:1px solid #e2dcff;border-radius:5px;padding:.08em .3em;color:#5d39c9;font-size:.91em;overflow-wrap:anywhere}.walk-callout{border-left:3px solid #19cfff;background:linear-gradient(120deg,rgba(211,45,255,.07),rgba(25,207,255,.08));border-radius:0 10px 10px 0;padding:14px 17px;margin:1.15rem 0}.walk-callout b{display:block;color:#6554e8;font-size:.77rem;letter-spacing:.09em;text-transform:uppercase}.walk-callout p{margin:.35rem 0 0!important}.explain-pane{max-height:calc(100vh - 24px);overflow-y:auto}.explanation[hidden]{display:none!important}
+</style><style id="block01-visual-tutorial">
+.explain-pane .import-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0 1.25rem}
+.explain-pane .import-card{border:1px solid #e2e2f5;border-radius:12px;padding:15px 16px;background:linear-gradient(145deg,#fff,#f8f7ff);min-width:0}
+.explain-pane .import-card.wide{grid-column:1/-1;background:linear-gradient(100deg,#fbf4ff,#f0fcff)}
+.explain-pane .import-tag{display:block;color:#6d65ff;font-size:.69rem;letter-spacing:.1em;margin-bottom:8px}
+.explain-pane .import-card p{font-size:.91rem!important;line-height:1.68!important;margin:0 0 .7rem!important}.explain-pane .import-card p:last-child{margin-bottom:0!important}
+.explain-pane .dim-visual{border:1px solid #e3e2f4;border-radius:14px;padding:16px;background:#fbfbff;margin:1.15rem 0}
+.explain-pane .dim-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:.5rem 0 1rem}
+.explain-pane .dim-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#777994;min-width:92px}
+.explain-pane .dim-box{border-radius:10px;padding:12px 15px;text-align:center;font-weight:750;flex:1;min-width:145px;border:1px solid}
+.explain-pane .dim-box small{font-size:.77rem;font-weight:500;display:block;margin-top:3px}
+.explain-pane .dbox{background:#f5eaff;border-color:#dfbaff;color:#8d27cb}.explain-pane .hbox{background:#e8fbff;border-color:#9deaff;color:#007b9a}.explain-pane .nbox{background:#eef0ff;border-color:#bfc5ff;color:#4d54c8;flex:0 1 240px}
+.explain-pane .dim-arrow{font-weight:800;color:#6d65ff;text-align:center}.explain-pane .dim-note{color:#686b85;font-size:.86rem;flex:1;min-width:180px}
+.explain-pane .rank-flow{border-top:1px dashed #d7d7eb;padding-top:13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.explain-pane .rank-caption{width:100%;font-size:.75rem;color:#777994;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.explain-pane .rank-node{flex:1;min-width:110px;padding:12px 9px;border-radius:9px;text-align:center;background:#e9fbff;border:1px solid #9feaff;color:#087b98;font-weight:700;font-size:.86rem}.explain-pane .rank-node small{display:block;font-size:.73rem;font-weight:500}.explain-pane .rank-node.rank{background:#f7eaff;border-color:#e2b7ff;color:#9828cb}
+.explain-pane .rank-math{display:grid;grid-template-columns:1fr;gap:9px;margin:1rem 0}.explain-pane .rank-math>div{display:grid;grid-template-columns:minmax(100px,.65fr) minmax(130px,1fr);gap:3px 12px;padding:12px 14px;border-radius:10px;background:#0b0d14;color:#f0f1ff;border-left:3px solid #d32dff}.explain-pane .rank-math>div:nth-child(2){border-left-color:#19cfff}.explain-pane .rank-math>div:nth-child(3){border-left-color:#6d65ff}.explain-pane .rank-math b{font-size:.8rem;color:#b9b5ff}.explain-pane .rank-math code{background:transparent;border:0;padding:0;color:#f6f98a}.explain-pane .rank-math span{grid-column:1/-1;font-size:.82rem;color:#b5bad0}
+@media(max-width:600px){.explain-pane .import-grid{grid-template-columns:1fr}.explain-pane .import-card.wide{grid-column:auto}.explain-pane .rank-math>div{grid-template-columns:1fr}.explain-pane .rank-math span{grid-column:auto}}
+</style>
+</head><body><main class="wrap"><nav class="nav"><a href="mamba.html">← BACK TO MAMBA CONCEPTS</a><span>VOCTRAMIND · SOURCE WALKTHROUGH</span></nav><header class="hero"><div class="kicker">MAMBA-1 · SOURCE-ALIGNED CODE WALK</div><h1>Scroll the <span>implementation</span>.<br/>Understand each block.</h1><p>Original source text is shown on the left, in a scrollable pane. The explanation on the right follows the active block. Select “Explain this block” or scroll through the source to change the focus. Code excerpts preserve source lines and indentation.</p></header><div class="workspace"><div class="source-pane"><section class="source-block" data-block="0" id="blk0"><div class="block-head"><span>01</span> Module setup &amp; dimensions <button class="focus" data-focus="0">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">001</span><span class="src"><span class="tok-comment"># Copyright (c) 2023, Tri Dao, Albert Gu.</span></span>
+<span class="ln">002</span><span class="src"> </span>
+<span class="ln">003</span><span class="src"><span class="tok-keyword">import</span> <span class="tok-function">math</span></span>
+<span class="ln">004</span><span class="src"><span class="tok-keyword">from</span> typing <span class="tok-keyword">import</span> Optional</span>
+<span class="ln">005</span><span class="src"> </span>
+<span class="ln">006</span><span class="src"><span class="tok-keyword">import</span> <span class="tok-function">torch</span></span>
+<span class="ln">007</span><span class="src"><span class="tok-keyword">import</span> <span class="tok-function">torch</span>.<span class="tok-function">nn</span> <span class="tok-keyword">as</span> <span class="tok-function">nn</span></span>
+<span class="ln">008</span><span class="src"><span class="tok-keyword">import</span> <span class="tok-function">torch</span>.<span class="tok-function">nn</span>.functional <span class="tok-keyword">as</span> <span class="tok-function">F</span></span>
+<span class="ln">009</span><span class="src"><span class="tok-keyword">from</span> <span class="tok-function">torch</span> <span class="tok-keyword">import</span> Tensor</span>
+<span class="ln">010</span><span class="src"> </span>
+<span class="ln">011</span><span class="src"><span class="tok-keyword">from</span> einops <span class="tok-keyword">import</span> <span class="tok-function">rearrange</span>, <span class="tok-function">repeat</span></span>
+<span class="ln">012</span><span class="src"> </span>
+<span class="ln">013</span><span class="src"><span class="tok-keyword">from</span> mamba_ssm.ops.selective_scan_interface <span class="tok-keyword">import</span> <span class="tok-function">selective_scan_fn</span>, <span class="tok-function">mamba_inner_fn</span></span>
+<span class="ln">014</span><span class="src"> </span>
+<span class="ln">015</span><span class="src"><span class="tok-keyword">try</span>:</span>
+<span class="ln">016</span><span class="src">    <span class="tok-keyword">from</span> causal_conv1d <span class="tok-keyword">import</span> causal_conv1d_fn, causal_conv1d_update</span>
+<span class="ln">017</span><span class="src"><span class="tok-keyword">except</span> ImportError:</span>
+<span class="ln">018</span><span class="src">    causal_conv1d_fn, causal_conv1d_update = <span class="tok-keyword">None</span>, <span class="tok-keyword">None</span></span>
+<span class="ln">019</span><span class="src"> </span>
+<span class="ln">020</span><span class="src"><span class="tok-keyword">try</span>:</span>
+<span class="ln">021</span><span class="src">    <span class="tok-keyword">from</span> mamba_ssm.ops.triton.<span class="tok-function">selective_state_update</span> <span class="tok-keyword">import</span> <span class="tok-function">selective_state_update</span></span>
+<span class="ln">022</span><span class="src"><span class="tok-keyword">except</span> ImportError:</span>
+<span class="ln">023</span><span class="src">    <span class="tok-function">selective_state_update</span> = <span class="tok-keyword">None</span></span>
+<span class="ln">024</span><span class="src"> </span>
+<span class="ln">025</span><span class="src"><span class="tok-keyword">try</span>:</span>
+<span class="ln">026</span><span class="src">    <span class="tok-keyword">from</span> mamba_ssm.ops.triton.layer_norm <span class="tok-keyword">import</span> RMSNorm, layer_norm_fn, rms_norm_fn</span>
+<span class="ln">027</span><span class="src"><span class="tok-keyword">except</span> ImportError:</span>
+<span class="ln">028</span><span class="src">    RMSNorm, layer_norm_fn, rms_norm_fn = <span class="tok-keyword">None</span>, <span class="tok-keyword">None</span>, <span class="tok-keyword">None</span></span>
+<span class="ln">029</span><span class="src"> </span>
+<span class="ln">030</span><span class="src"> </span>
+<span class="ln">031</span><span class="src"><span class="tok-keyword">class</span> Mamba(<span class="tok-function">nn</span>.Module):</span>
+<span class="ln">032</span><span class="src">    <span class="tok-keyword">def</span> __init__(</span>
+<span class="ln">033</span><span class="src">        self,</span>
+<span class="ln">034</span><span class="src">        d_model,</span>
+<span class="ln">035</span><span class="src">        d_state=<span class="tok-number">16</span>,</span>
+<span class="ln">036</span><span class="src">        d_conv=<span class="tok-number">4</span>,</span>
+<span class="ln">037</span><span class="src">        expand=<span class="tok-number">2</span>,</span>
+<span class="ln">038</span><span class="src">        dt_rank="auto",</span>
+<span class="ln">039</span><span class="src">        dt_min=<span class="tok-number">0.001</span>,</span>
+<span class="ln">040</span><span class="src">        dt_max=<span class="tok-number">0.1</span>,</span>
+<span class="ln">041</span><span class="src">        dt_init="random",</span>
+<span class="ln">042</span><span class="src">        dt_scale=<span class="tok-number">1.0</span>,</span>
+<span class="ln">043</span><span class="src">        dt_init_floor=1e-<span class="tok-number">4</span>,</span>
+<span class="ln">044</span><span class="src">        conv_bias=<span class="tok-keyword">True</span>,</span>
+<span class="ln">045</span><span class="src">        bias=<span class="tok-keyword">False</span>,</span>
+<span class="ln">046</span><span class="src">        use_fast_path=<span class="tok-keyword">True</span>,  <span class="tok-comment"># Fused kernel options</span></span>
+<span class="ln">047</span><span class="src">        layer_idx=<span class="tok-keyword">None</span>,</span>
+<span class="ln">048</span><span class="src">        device=<span class="tok-keyword">None</span>,</span>
+<span class="ln">049</span><span class="src">        dtype=<span class="tok-keyword">None</span>,</span>
+<span class="ln">050</span><span class="src">    ):</span>
+<span class="ln">051</span><span class="src">        factory_kwargs = {"device": device, "dtype": dtype}</span>
+<span class="ln">052</span><span class="src">        super().__init__()</span>
+<span class="ln">053</span><span class="src">        self.d_model = d_model</span>
+<span class="ln">054</span><span class="src">        self.d_state = d_state</span>
+<span class="ln">055</span><span class="src">        self.d_conv = d_conv</span>
+<span class="ln">056</span><span class="src">        self.expand = expand</span>
+<span class="ln">057</span><span class="src">        self.d_inner = int(self.expand * self.d_model)</span>
+<span class="ln">058</span><span class="src">        self.dt_rank = <span class="tok-function">math</span>.ceil(self.d_model / <span class="tok-number">16</span>) <span class="tok-keyword">if</span> dt_rank == "auto" <span class="tok-keyword">else</span> dt_rank</span>
+<span class="ln">059</span><span class="src">        self.use_fast_path = use_fast_path</span>
+<span class="ln">060</span><span class="src">        self.layer_idx = layer_idx</span></code></pre></section><section class="source-block" data-block="1" id="blk1"><div class="block-head"><span>02</span> Projection and convolution modules <button class="focus" data-focus="1">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">061</span><span class="src"> </span>
+<span class="ln">062</span><span class="src">        self.in_proj = <span class="tok-function">nn</span>.Linear(self.d_model, self.d_inner * <span class="tok-number">2</span>, bias=bias, **factory_kwargs)</span>
+<span class="ln">063</span><span class="src"> </span>
+<span class="ln">064</span><span class="src">        self.conv1d = <span class="tok-function">nn</span>.Conv1d(</span>
+<span class="ln">065</span><span class="src">            in_channels=self.d_inner,</span>
+<span class="ln">066</span><span class="src">            out_channels=self.d_inner,</span>
+<span class="ln">067</span><span class="src">            bias=conv_bias,</span>
+<span class="ln">068</span><span class="src">            kernel_size=d_conv,</span>
+<span class="ln">069</span><span class="src">            groups=self.d_inner,</span>
+<span class="ln">070</span><span class="src">            padding=d_conv - <span class="tok-number">1</span>,</span>
+<span class="ln">071</span><span class="src">            **factory_kwargs,</span>
+<span class="ln">072</span><span class="src">        )</span>
+<span class="ln">073</span><span class="src"> </span>
+<span class="ln">074</span><span class="src">        self.activation = "silu"</span>
+<span class="ln">075</span><span class="src">        self.act = <span class="tok-function">nn</span>.SiLU()</span>
+<span class="ln">076</span><span class="src"> </span>
+<span class="ln">077</span><span class="src">        self.x_proj = <span class="tok-function">nn</span>.Linear(</span>
+<span class="ln">078</span><span class="src">            self.d_inner, self.dt_rank + self.d_state * <span class="tok-number">2</span>, bias=<span class="tok-keyword">False</span>, **factory_kwargs</span>
+<span class="ln">079</span><span class="src">        )</span>
+<span class="ln">080</span><span class="src">        self.dt_proj = <span class="tok-function">nn</span>.Linear(self.dt_rank, self.d_inner, bias=<span class="tok-keyword">True</span>, **factory_kwargs)</span>
+<span class="ln">081</span><span class="src"> </span></code></pre></section><section class="source-block" data-block="2" id="blk2"><div class="block-head"><span>03</span> Special initialization and dynamics <button class="focus" data-focus="2">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">082</span><span class="src">        <span class="tok-comment"># Initialize special dt projection to preserve variance at initialization</span></span>
+<span class="ln">083</span><span class="src">        dt_init_std = self.dt_rank**-<span class="tok-number">0.5</span> * dt_scale</span>
+<span class="ln">084</span><span class="src">        <span class="tok-keyword">if</span> dt_init == "constant":</span>
+<span class="ln">085</span><span class="src">            <span class="tok-function">nn</span>.init.constant_(self.dt_proj.weight, dt_init_std)</span>
+<span class="ln">086</span><span class="src">        <span class="tok-keyword">elif</span> dt_init == "random":</span>
+<span class="ln">087</span><span class="src">            <span class="tok-function">nn</span>.init.uniform_(self.dt_proj.weight, -dt_init_std, dt_init_std)</span>
+<span class="ln">088</span><span class="src">        <span class="tok-keyword">else</span>:</span>
+<span class="ln">089</span><span class="src">            <span class="tok-keyword">raise</span> NotImplementedError</span>
+<span class="ln">090</span><span class="src"> </span>
+<span class="ln">091</span><span class="src">        <span class="tok-comment"># Initialize dt bias so that F.softplus(dt_bias) is between dt_min and dt_max</span></span>
+<span class="ln">092</span><span class="src">        dt = <span class="tok-function">torch</span>.exp(</span>
+<span class="ln">093</span><span class="src">            <span class="tok-function">torch</span>.rand(self.d_inner, **factory_kwargs) * (<span class="tok-function">math</span>.log(dt_max) - <span class="tok-function">math</span>.log(dt_min))</span>
+<span class="ln">094</span><span class="src">            + <span class="tok-function">math</span>.log(dt_min)</span>
+<span class="ln">095</span><span class="src">        ).clamp(min=dt_init_floor)</span>
+<span class="ln">096</span><span class="src">        <span class="tok-comment"># Inverse of softplus: https://github.com/pytorch/pytorch/issues/72759</span></span>
+<span class="ln">097</span><span class="src">        inv_dt = dt + <span class="tok-function">torch</span>.log(-<span class="tok-function">torch</span>.expm1(-dt))</span>
+<span class="ln">098</span><span class="src">        <span class="tok-keyword">with</span> <span class="tok-function">torch</span>.no_grad():</span>
+<span class="ln">099</span><span class="src">            self.dt_proj.bias.copy_(inv_dt)</span>
+<span class="ln">100</span><span class="src">        <span class="tok-comment"># Our initialization would set all Linear.bias to zero, need to mark this one as _no_reinit</span></span>
+<span class="ln">101</span><span class="src">        self.dt_proj.bias._no_reinit = <span class="tok-keyword">True</span></span>
+<span class="ln">102</span><span class="src"> </span>
+<span class="ln">103</span><span class="src">        <span class="tok-comment"># S4D real initialization</span></span>
+<span class="ln">104</span><span class="src">        A = <span class="tok-function">repeat</span>(</span>
+<span class="ln">105</span><span class="src">            <span class="tok-function">torch</span>.arange(<span class="tok-number">1</span>, self.d_state + <span class="tok-number">1</span>, dtype=<span class="tok-function">torch</span>.float32, device=device),</span>
+<span class="ln">106</span><span class="src">            "n -&gt; d n",</span>
+<span class="ln">107</span><span class="src">            d=self.d_inner,</span>
+<span class="ln">108</span><span class="src">        ).contiguous()</span>
+<span class="ln">109</span><span class="src">        A_log = <span class="tok-function">torch</span>.log(A)  <span class="tok-comment"># Keep A_log in fp32</span></span>
+<span class="ln">110</span><span class="src">        self.A_log = <span class="tok-function">nn</span>.Parameter(A_log)</span>
+<span class="ln">111</span><span class="src">        self.A_log._no_weight_decay = <span class="tok-keyword">True</span></span>
+<span class="ln">112</span><span class="src"> </span>
+<span class="ln">113</span><span class="src">        <span class="tok-comment"># D "skip" parameter</span></span>
+<span class="ln">114</span><span class="src">        self.D = <span class="tok-function">nn</span>.Parameter(<span class="tok-function">torch</span>.ones(self.d_inner, device=device))  <span class="tok-comment"># Keep in fp32</span></span>
+<span class="ln">115</span><span class="src">        self.D._no_weight_decay = <span class="tok-keyword">True</span></span>
+<span class="ln">116</span><span class="src"> </span>
+<span class="ln">117</span><span class="src">        self.out_proj = <span class="tok-function">nn</span>.Linear(self.d_inner, self.d_model, bias=bias, **factory_kwargs)</span>
+<span class="ln">118</span><span class="src"> </span></code></pre></section><section class="source-block" data-block="3" id="blk3"><div class="block-head"><span>04</span> Forward: input projection &amp; fast path <button class="focus" data-focus="3">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">119</span><span class="src">    <span class="tok-keyword">def</span> forward(self, hidden_states, inference_params=<span class="tok-keyword">None</span>):</span>
+<span class="ln">120</span><span class="src">        """</span>
+<span class="ln">121</span><span class="src">        hidden_states: (B, L, D)</span>
+<span class="ln">122</span><span class="src">        Returns: same shape <span class="tok-keyword">as</span> hidden_states</span>
+<span class="ln">123</span><span class="src">        """</span>
+<span class="ln">124</span><span class="src">        batch, seqlen, dim = hidden_states.shape</span>
+<span class="ln">125</span><span class="src"> </span>
+<span class="ln">126</span><span class="src">        conv_state, ssm_state = <span class="tok-keyword">None</span>, <span class="tok-keyword">None</span></span>
+<span class="ln">127</span><span class="src">        <span class="tok-keyword">if</span> inference_params is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:</span>
+<span class="ln">128</span><span class="src">            conv_state, ssm_state = self._get_states_from_cache(inference_params, batch)</span>
+<span class="ln">129</span><span class="src">            <span class="tok-keyword">if</span> inference_params.seqlen_offset &gt; <span class="tok-number">0</span>:</span>
+<span class="ln">130</span><span class="src">                <span class="tok-comment"># The states are updated inplace</span></span>
+<span class="ln">131</span><span class="src">                out, _, _ = self.step(hidden_states, conv_state, ssm_state)</span>
+<span class="ln">132</span><span class="src">                <span class="tok-keyword">return</span> out</span>
+<span class="ln">133</span><span class="src"> </span>
+<span class="ln">134</span><span class="src">        <span class="tok-comment"># We do matmul and transpose BLH -&gt; HBL at the same time</span></span>
+<span class="ln">135</span><span class="src">        xz = <span class="tok-function">rearrange</span>(</span>
+<span class="ln">136</span><span class="src">            self.in_proj.weight @ <span class="tok-function">rearrange</span>(hidden_states, "b l d -&gt; d (b l)"),</span>
+<span class="ln">137</span><span class="src">            "d (b l) -&gt; b d l",</span>
+<span class="ln">138</span><span class="src">            l=seqlen,</span>
+<span class="ln">139</span><span class="src">        )</span>
+<span class="ln">140</span><span class="src">        <span class="tok-keyword">if</span> self.in_proj.bias is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:</span>
+<span class="ln">141</span><span class="src">            xz = xz + <span class="tok-function">rearrange</span>(self.in_proj.bias.to(dtype=xz.dtype), "d -&gt; d <span class="tok-number">1</span>")</span>
+<span class="ln">142</span><span class="src"> </span>
+<span class="ln">143</span><span class="src">        A = -<span class="tok-function">torch</span>.exp(self.A_log.float())  <span class="tok-comment"># (d_inner, d_state)</span></span>
+<span class="ln">144</span><span class="src">        <span class="tok-comment"># In the backward pass we write dx and dz next to each other to avoid torch.cat</span></span>
+<span class="ln">145</span><span class="src">        <span class="tok-keyword">if</span> self.use_fast_path and causal_conv1d_fn is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span> and inference_params is <span class="tok-keyword">None</span>:  <span class="tok-comment"># Doesn't support outputting the states</span></span>
+<span class="ln">146</span><span class="src">            out = <span class="tok-function">mamba_inner_fn</span>(</span>
+<span class="ln">147</span><span class="src">                xz,</span>
+<span class="ln">148</span><span class="src">                self.conv1d.weight,</span>
+<span class="ln">149</span><span class="src">                self.conv1d.bias,</span>
+<span class="ln">150</span><span class="src">                self.x_proj.weight,</span>
+<span class="ln">151</span><span class="src">                self.dt_proj.weight,</span>
+<span class="ln">152</span><span class="src">                self.out_proj.weight,</span>
+<span class="ln">153</span><span class="src">                self.out_proj.bias,</span>
+<span class="ln">154</span><span class="src">                A,</span>
+<span class="ln">155</span><span class="src">                <span class="tok-keyword">None</span>,  <span class="tok-comment"># input-dependent B</span></span>
+<span class="ln">156</span><span class="src">                <span class="tok-keyword">None</span>,  <span class="tok-comment"># input-dependent C</span></span>
+<span class="ln">157</span><span class="src">                self.D.float(),</span>
+<span class="ln">158</span><span class="src">                delta_bias=self.dt_proj.bias.float(),</span>
+<span class="ln">159</span><span class="src">                delta_softplus=<span class="tok-keyword">True</span>,</span>
+<span class="ln">160</span><span class="src">            )</span>
+<span class="ln">161</span><span class="src">        <span class="tok-keyword">else</span>:</span></code></pre></section><section class="source-block" data-block="4" id="blk4"><div class="block-head"><span>05</span> Forward: local mixing and selective coefficients <button class="focus" data-focus="4">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">162</span><span class="src">            x, z = xz.chunk(<span class="tok-number">2</span>, dim=<span class="tok-number">1</span>)</span>
+<span class="ln">163</span><span class="src">            <span class="tok-comment"># Compute short convolution</span></span>
+<span class="ln">164</span><span class="src">            <span class="tok-keyword">if</span> conv_state is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:</span>
+<span class="ln">165</span><span class="src">                <span class="tok-comment"># If we just take x[:, :, -self.d_conv :], it will error if seqlen &lt; self.d_conv</span></span>
+<span class="ln">166</span><span class="src">                <span class="tok-comment"># Instead F.pad will pad with zeros if seqlen &lt; self.d_conv, and truncate otherwise.</span></span>
+<span class="ln">167</span><span class="src">                conv_state.copy_(<span class="tok-function">F</span>.pad(x, (self.d_conv - x.shape[-<span class="tok-number">1</span>], <span class="tok-number">0</span>)))  <span class="tok-comment"># Update state (B D W)</span></span>
+<span class="ln">168</span><span class="src">            <span class="tok-keyword">if</span> causal_conv1d_fn is <span class="tok-keyword">None</span>:</span>
+<span class="ln">169</span><span class="src">                x = self.act(self.conv1d(x)[..., :seqlen])</span>
+<span class="ln">170</span><span class="src">            <span class="tok-keyword">else</span>:</span>
+<span class="ln">171</span><span class="src">                <span class="tok-keyword">assert</span> self.activation <span class="tok-keyword">in</span> ["silu", "swish"]</span>
+<span class="ln">172</span><span class="src">                x = causal_conv1d_fn(</span>
+<span class="ln">173</span><span class="src">                    x=x,</span>
+<span class="ln">174</span><span class="src">                    weight=<span class="tok-function">rearrange</span>(self.conv1d.weight, "d <span class="tok-number">1</span> w -&gt; d w"),</span>
+<span class="ln">175</span><span class="src">                    bias=self.conv1d.bias,</span>
+<span class="ln">176</span><span class="src">                    activation=self.activation,</span>
+<span class="ln">177</span><span class="src">                )</span>
+<span class="ln">178</span><span class="src"> </span>
+<span class="ln">179</span><span class="src">            <span class="tok-comment"># We're careful here about the layout, to avoid extra transposes.</span></span>
+<span class="ln">180</span><span class="src">            <span class="tok-comment"># We want dt to have d as the slowest moving dimension</span></span>
+<span class="ln">181</span><span class="src">            <span class="tok-comment"># and L as the fastest moving dimension, since those are what the ssm_scan kernel expects.</span></span>
+<span class="ln">182</span><span class="src">            x_dbl = self.x_proj(<span class="tok-function">rearrange</span>(x, "b d l -&gt; (b l) d"))  <span class="tok-comment"># (bl d)</span></span>
+<span class="ln">183</span><span class="src">            dt, B, C = <span class="tok-function">torch</span>.split(x_dbl, [self.dt_rank, self.d_state, self.d_state], dim=-<span class="tok-number">1</span>)</span>
+<span class="ln">184</span><span class="src">            dt = self.dt_proj.weight @ dt.t()</span>
+<span class="ln">185</span><span class="src">            dt = <span class="tok-function">rearrange</span>(dt, "d (b l) -&gt; b d l", l=seqlen)</span>
+<span class="ln">186</span><span class="src">            B = <span class="tok-function">rearrange</span>(B, "(b l) dstate -&gt; b dstate l", l=seqlen).contiguous()</span>
+<span class="ln">187</span><span class="src">            C = <span class="tok-function">rearrange</span>(C, "(b l) dstate -&gt; b dstate l", l=seqlen).contiguous()</span>
+<span class="ln">188</span><span class="src">            <span class="tok-keyword">assert</span> self.activation <span class="tok-keyword">in</span> ["silu", "swish"]</span></code></pre></section><section class="source-block" data-block="5" id="blk5"><div class="block-head"><span>06</span> Forward: selective scan and output <button class="focus" data-focus="5">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">189</span><span class="src">            y = <span class="tok-function">selective_scan_fn</span>(</span>
+<span class="ln">190</span><span class="src">                x,</span>
+<span class="ln">191</span><span class="src">                dt,</span>
+<span class="ln">192</span><span class="src">                A,</span>
+<span class="ln">193</span><span class="src">                B,</span>
+<span class="ln">194</span><span class="src">                C,</span>
+<span class="ln">195</span><span class="src">                self.D.float(),</span>
+<span class="ln">196</span><span class="src">                z=z,</span>
+<span class="ln">197</span><span class="src">                delta_bias=self.dt_proj.bias.float(),</span>
+<span class="ln">198</span><span class="src">                delta_softplus=<span class="tok-keyword">True</span>,</span>
+<span class="ln">199</span><span class="src">                return_last_state=ssm_state is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>,</span>
+<span class="ln">200</span><span class="src">            )</span>
+<span class="ln">201</span><span class="src">            <span class="tok-keyword">if</span> ssm_state is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:</span>
+<span class="ln">202</span><span class="src">                y, last_state = y</span>
+<span class="ln">203</span><span class="src">                ssm_state.copy_(last_state)</span>
+<span class="ln">204</span><span class="src">            y = <span class="tok-function">rearrange</span>(y, "b d l -&gt; b l d")</span>
+<span class="ln">205</span><span class="src">            out = self.out_proj(y)</span>
+<span class="ln">206</span><span class="src">        <span class="tok-keyword">return</span> out</span>
+<span class="ln">207</span><span class="src"> </span></code></pre></section><section class="source-block" data-block="6" id="blk6"><div class="block-head"><span>07</span> step(): one-token decoding <button class="focus" data-focus="6">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">208</span><span class="src">    <span class="tok-keyword">def</span> step(self, hidden_states, conv_state, ssm_state):</span>
+<span class="ln">209</span><span class="src">        dtype = hidden_states.dtype</span>
+<span class="ln">210</span><span class="src">        <span class="tok-keyword">assert</span> hidden_states.shape[<span class="tok-number">1</span>] == <span class="tok-number">1</span>, "Only support decoding <span class="tok-keyword">with</span> <span class="tok-number">1</span> token at a time <span class="tok-keyword">for</span> now"</span>
+<span class="ln">211</span><span class="src">        xz = self.in_proj(hidden_states.squeeze(<span class="tok-number">1</span>))  <span class="tok-comment"># (B 2D)</span></span>
+<span class="ln">212</span><span class="src">        x, z = xz.chunk(<span class="tok-number">2</span>, dim=-<span class="tok-number">1</span>)  <span class="tok-comment"># (B D)</span></span>
+<span class="ln">213</span><span class="src"> </span>
+<span class="ln">214</span><span class="src">        <span class="tok-comment"># Conv step</span></span>
+<span class="ln">215</span><span class="src">        <span class="tok-keyword">if</span> causal_conv1d_update is <span class="tok-keyword">None</span>:</span>
+<span class="ln">216</span><span class="src">            conv_state.copy_(<span class="tok-function">torch</span>.roll(conv_state, shifts=-<span class="tok-number">1</span>, dims=-<span class="tok-number">1</span>))  <span class="tok-comment"># Update state (B D W)</span></span>
+<span class="ln">217</span><span class="src">            conv_state[:, :, -<span class="tok-number">1</span>] = x</span>
+<span class="ln">218</span><span class="src">            x = <span class="tok-function">torch</span>.sum(conv_state * <span class="tok-function">rearrange</span>(self.conv1d.weight, "d <span class="tok-number">1</span> w -&gt; d w"), dim=-<span class="tok-number">1</span>)  <span class="tok-comment"># (B D)</span></span>
+<span class="ln">219</span><span class="src">            <span class="tok-keyword">if</span> self.conv1d.bias is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:</span>
+<span class="ln">220</span><span class="src">                x = x + self.conv1d.bias</span>
+<span class="ln">221</span><span class="src">            x = self.act(x).to(dtype=dtype)</span>
+<span class="ln">222</span><span class="src">        <span class="tok-keyword">else</span>:</span>
+<span class="ln">223</span><span class="src">            x = causal_conv1d_update(</span>
+<span class="ln">224</span><span class="src">                x,</span>
+<span class="ln">225</span><span class="src">                conv_state,</span>
+<span class="ln">226</span><span class="src">                <span class="tok-function">rearrange</span>(self.conv1d.weight, "d <span class="tok-number">1</span> w -&gt; d w"),</span>
+<span class="ln">227</span><span class="src">                self.conv1d.bias,</span>
+<span class="ln">228</span><span class="src">                self.activation,</span>
+<span class="ln">229</span><span class="src">            )</span>
+<span class="ln">230</span><span class="src"> </span>
+<span class="ln">231</span><span class="src">        x_db = self.x_proj(x)  <span class="tok-comment"># (B dt_rank+2*d_state)</span></span>
+<span class="ln">232</span><span class="src">        dt, B, C = <span class="tok-function">torch</span>.split(x_db, [self.dt_rank, self.d_state, self.d_state], dim=-<span class="tok-number">1</span>)</span>
+<span class="ln">233</span><span class="src">        <span class="tok-comment"># Don't add dt_bias here</span></span>
+<span class="ln">234</span><span class="src">        dt = <span class="tok-function">F</span>.linear(dt, self.dt_proj.weight)  <span class="tok-comment"># (B d_inner)</span></span>
+<span class="ln">235</span><span class="src">        A = -<span class="tok-function">torch</span>.exp(self.A_log.float())  <span class="tok-comment"># (d_inner, d_state)</span></span>
+<span class="ln">236</span><span class="src"> </span>
+<span class="ln">237</span><span class="src">        <span class="tok-comment"># SSM step</span></span>
+<span class="ln">238</span><span class="src">        <span class="tok-keyword">if</span> <span class="tok-function">selective_state_update</span> is <span class="tok-keyword">None</span>:</span>
+<span class="ln">239</span><span class="src">            <span class="tok-comment"># Discretize A and B</span></span>
+<span class="ln">240</span><span class="src">            dt = <span class="tok-function">F</span>.softplus(dt + self.dt_proj.bias.to(dtype=dt.dtype))</span>
+<span class="ln">241</span><span class="src">            dA = <span class="tok-function">torch</span>.exp(<span class="tok-function">torch</span>.einsum("bd,dn-&gt;bdn", dt, A))</span>
+<span class="ln">242</span><span class="src">            dB = <span class="tok-function">torch</span>.einsum("bd,bn-&gt;bdn", dt, B)</span>
+<span class="ln">243</span><span class="src">            ssm_state.copy_(ssm_state * dA + <span class="tok-function">rearrange</span>(x, "b d -&gt; b d <span class="tok-number">1</span>") * dB)</span>
+<span class="ln">244</span><span class="src">            y = <span class="tok-function">torch</span>.einsum("bdn,bn-&gt;bd", ssm_state.to(dtype), C)</span>
+<span class="ln">245</span><span class="src">            y = y + self.D.to(dtype) * x</span>
+<span class="ln">246</span><span class="src">            y = y * self.act(z)  <span class="tok-comment"># (B D)</span></span>
+<span class="ln">247</span><span class="src">        <span class="tok-keyword">else</span>:</span>
+<span class="ln">248</span><span class="src">            y = <span class="tok-function">selective_state_update</span>(</span>
+<span class="ln">249</span><span class="src">                ssm_state, x, dt, A, B, C, self.D, z=z, dt_bias=self.dt_proj.bias, dt_softplus=<span class="tok-keyword">True</span></span>
+<span class="ln">250</span><span class="src">            )</span>
+<span class="ln">251</span><span class="src"> </span>
+<span class="ln">252</span><span class="src">        out = self.out_proj(y)</span>
+<span class="ln">253</span><span class="src">        <span class="tok-keyword">return</span> out.unsqueeze(<span class="tok-number">1</span>), conv_state, ssm_state</span>
+<span class="ln">254</span><span class="src"> </span></code></pre></section><section class="source-block" data-block="7" id="blk7"><div class="block-head"><span>08</span> Inference cache lifecycle <button class="focus" data-focus="7">Explain this block ↗</button></div><pre class="source-code"><code><span class="ln">255</span><span class="src">    <span class="tok-keyword">def</span> allocate_inference_cache(self, batch_size, max_seqlen, dtype=<span class="tok-keyword">None</span>, **kwargs):</span>
+<span class="ln">256</span><span class="src">        device = self.out_proj.weight.device</span>
+<span class="ln">257</span><span class="src">        conv_dtype = self.conv1d.weight.dtype <span class="tok-keyword">if</span> dtype is <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> dtype</span>
+<span class="ln">258</span><span class="src">        conv_state = <span class="tok-function">torch</span>.zeros(</span>
+<span class="ln">259</span><span class="src">            batch_size, self.d_model * self.expand, self.d_conv, device=device, dtype=conv_dtype</span>
+<span class="ln">260</span><span class="src">        )</span>
+<span class="ln">261</span><span class="src">        ssm_dtype = self.dt_proj.weight.dtype <span class="tok-keyword">if</span> dtype is <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> dtype</span>
+<span class="ln">262</span><span class="src">        <span class="tok-comment"># ssm_dtype = torch.float32</span></span>
+<span class="ln">263</span><span class="src">        ssm_state = <span class="tok-function">torch</span>.zeros(</span>
+<span class="ln">264</span><span class="src">            batch_size, self.d_model * self.expand, self.d_state, device=device, dtype=ssm_dtype</span>
+<span class="ln">265</span><span class="src">        )</span>
+<span class="ln">266</span><span class="src">        <span class="tok-keyword">return</span> conv_state, ssm_state</span>
+<span class="ln">267</span><span class="src"> </span>
+<span class="ln">268</span><span class="src">    <span class="tok-keyword">def</span> _get_states_from_cache(self, inference_params, batch_size, initialize_states=<span class="tok-keyword">False</span>):</span>
+<span class="ln">269</span><span class="src">        <span class="tok-keyword">assert</span> self.layer_idx is <span class="tok-keyword">not</span> <span class="tok-keyword">None</span></span>
+<span class="ln">270</span><span class="src">        <span class="tok-keyword">if</span> self.layer_idx <span class="tok-keyword">not</span> <span class="tok-keyword">in</span> inference_params.key_value_memory_dict:</span>
+<span class="ln">271</span><span class="src">            batch_shape = (batch_size,)</span>
+<span class="ln">272</span><span class="src">            conv_state = <span class="tok-function">torch</span>.zeros(</span>
+<span class="ln">273</span><span class="src">                batch_size,</span>
+<span class="ln">274</span><span class="src">                self.d_model * self.expand,</span>
+<span class="ln">275</span><span class="src">                self.d_conv,</span>
+<span class="ln">276</span><span class="src">                device=self.conv1d.weight.device,</span>
+<span class="ln">277</span><span class="src">                dtype=self.conv1d.weight.dtype,</span>
+<span class="ln">278</span><span class="src">            )</span>
+<span class="ln">279</span><span class="src">            ssm_state = <span class="tok-function">torch</span>.zeros(</span>
+<span class="ln">280</span><span class="src">                batch_size,</span>
+<span class="ln">281</span><span class="src">                self.d_model * self.expand,</span>
+<span class="ln">282</span><span class="src">                self.d_state,</span>
+<span class="ln">283</span><span class="src">                device=self.dt_proj.weight.device,</span>
+<span class="ln">284</span><span class="src">                dtype=self.dt_proj.weight.dtype,</span>
+<span class="ln">285</span><span class="src">                <span class="tok-comment"># dtype=torch.float32,</span></span>
+<span class="ln">286</span><span class="src">            )</span>
+<span class="ln">287</span><span class="src">            inference_params.key_value_memory_dict[self.layer_idx] = (conv_state, ssm_state)</span>
+<span class="ln">288</span><span class="src">        <span class="tok-keyword">else</span>:</span>
+<span class="ln">289</span><span class="src">            conv_state, ssm_state = inference_params.key_value_memory_dict[self.layer_idx]</span>
+<span class="ln">290</span><span class="src">            <span class="tok-comment"># TODO: What if batch size changes between generation, and we reuse the same states?</span></span>
+<span class="ln">291</span><span class="src">            <span class="tok-keyword">if</span> initialize_states:</span>
+<span class="ln">292</span><span class="src">                conv_state.zero_()</span>
+<span class="ln">293</span><span class="src">                ssm_state.zero_()</span>
+<span class="ln">294</span><span class="src">        <span class="tok-keyword">return</span> conv_state, ssm_state</span></code></pre></section></div><aside class="explain-pane" id="explain"><article class="explanation" data-exp="0"><div class="eyebrow">BLOCK 01 · FOUNDATIONS</div><h2>Module setup, imports &amp; dimensions</h2><div class="walkthrough">
+<p>Before Mamba can process a token, Python has to load its tools and the constructor has to decide the widths of the internal computations. This block is setup only: it creates the module's configuration; the sequence-level computation begins later.</p>
+<h3>1 · Read the imports by job, not as a list</h3>
+<p>Think of the imports as four tool shelves. The first shelf is ordinary Python/PyTorch; the others provide tensor-layout helpers and specialized sequence kernels.</p>
+<div class="import-grid">
+<div class="import-card"><b class="import-tag">PYTHON + PYTORCH CORE</b><p><code>math</code> supplies scalar functions such as <code>ceil</code>, logarithms and square roots used when selecting ranks and initializing parameters. <code>Optional</code> is a type annotation for values that may be <code>None</code>; it does not execute a model operation.</p><p><code>torch</code> creates and manipulates tensors. <code>Tensor</code> is the tensor type used in annotations. <code>torch.nn as nn</code> provides trainable layer classes and parameter/init utilities. <code>torch.nn.functional as F</code> provides functional operations (for example padding or activations) without creating a separate module object.</p></div>
+<div class="import-card"><b class="import-tag">LAYOUT HELPERS · EINOPS</b><p><code>rearrange</code> expresses axis changes with named dimensions—e.g. turning <code>(B,L,H)</code> into <code>(B,H,L)</code> for a channel-first convolution/scan API. <code>repeat</code> builds repeated tensor patterns; here it is used to initialize the per-channel SSM matrix <code>A</code>.</p><p>These helpers change tensor layout or construct tensors; they are not neural layers and do not add trainable weights by themselves.</p></div>
+<div class="import-card"><b class="import-tag">SCAN OPERATORS</b><p><code>selective_scan_fn</code> is the explicit scan interface used in the readable/fallback route. <code>mamba_inner_fn</code> is a fused inner operation that can combine projection, convolution, selective parameter generation, scan, gating and output projection in an optimized path.</p><p>They implement computation, not constructor configuration. Fusion primarily reduces intermediate-memory traffic and kernel-launch overhead.</p></div>
+<div class="import-card"><b class="import-tag">OPTIONAL ACCELERATION</b><p><code>causal_conv1d_fn</code> accelerates whole-sequence causal convolution; <code>causal_conv1d_update</code> accelerates its one-token cached update. The <code>try/except ImportError</code> sets these names to <code>None</code> when the extension is unavailable, so later code can test capability and fall back.</p><p><code>selective_state_update</code> is an optional Triton-backed single-step SSM state-update kernel. Triton is a GPU-kernel programming/compiler ecosystem: this import is a specialized implementation, not a new mathematical component of Mamba.</p></div>
+<div class="import-card wide"><b class="import-tag">OPTIONAL FUSED NORMALIZATION HELPERS</b><p><code>RMSNorm</code>, <code>layer_norm_fn</code>, and <code>rms_norm_fn</code> are imported from the project's Triton layer-normalization module inside another guarded import. They are fused normalization utilities; they are <em>not</em> the selective recurrence and should not be confused with the core Mamba SSM update. In this particular module, these imports are support/compatibility utilities rather than the main path being taught.</p></div>
+</div>
+<div class="walk-callout"><b>What does “optional kernel” mean?</b><p>The Python module can detect whether a compiled/accelerated operator is present. <code>None</code> is a capability marker: code later chooses an available route. It does not mean the operation is mathematically optional—the convolution or state update still has to happen, possibly through a slower fallback.</p></div>
+<h3>2 · The dimensions: keep these four symbols separate</h3>
+<p>Use the following mental model: <strong>D is the public width</strong> seen by the surrounding network; <strong>H is the expanded working width</strong>; <strong>N is the memory-state width per channel</strong>; and <strong>r is a compact bottleneck used only to parameterize Δ</strong>.</p>
+<div class="dim-visual" role="img" aria-label="Input feature width D expands to H inner channels; each inner channel owns N state coordinates. Delta prediction is compact rank r then projected to H.">
+<div class="dim-row"><span class="dim-label">Representation</span><div class="dim-box dbox">D = d_model<br><small>incoming / outgoing width</small></div><span class="dim-arrow">→ expand × E →</span><div class="dim-box hbox">H = d_inner<br><small>internal channel width</small></div></div>
+<div class="dim-row"><span class="dim-label">SSM memory</span><div class="dim-box nbox">N = d_state<br><small>state coordinates <em>per H channel</em></small></div><span class="dim-note">Conceptually the recurrent state is indexed by (batch, H, N).</span></div>
+<div class="rank-flow"><div class="rank-caption">Δ parameterization (per token)</div><div class="rank-node">H features<br><small>from x_proj input</small></div><span>→</span><div class="rank-node rank">r compact values<br><small>dt_rank</small></div><span>→</span><div class="rank-node">H Δ values<br><small>dt_proj expands</small></div></div>
+</div>
+<ul class="variable-list"><li><code>d_model (D)</code> — width of each input token vector and the layer's output vector. If input is <code>(B,L,D)</code>, B is batch size and L is sequence length.</li><li><code>expand (E)</code> — chosen multiplier. It is a design/configuration value, not a learned tensor.</li><li><code>d_inner (H)</code> — computed as <code>int(E × D)</code>. Mamba's internal streams use H channels; <code>out_proj</code> later maps H back to D.</li><li><code>d_state (N)</code> — number of latent state coordinates associated with each inner channel. The recurrent state is approximately shaped <code>(B,H,N)</code> during cached single-token decoding. N is not sequence length L and not the Δ rank.</li><li><code>dt_rank (r)</code> — width of the compact representation that predicts time steps Δ. When <code>dt_rank="auto"</code>, this implementation chooses <code>ceil(D/16)</code>. It is a heuristic low-rank bottleneck, not a theorem that rank must equal D/16 and not the SSM state size N.</li><li><code>d_conv</code> — local causal convolution kernel width. With the default 4, the filter uses a current/past window of up to four positions; causal padding/cropping is handled in the convolution path.</li></ul>
+<h3>3 · Why use a compact rank for Δ?</h3>
+<p>Suppose <code>D=128</code>. The auto rule gives <code>r=ceil(128/16)=8</code>. After local mixing, <code>x_proj</code> predicts only eight Δ-related numbers for a token. <code>dt_proj</code> then maps those eight values to H channel-specific step-size values. This creates a structured, compact parameterization: the model does not independently predict 256 unconstrained Δ values directly from 256 features through a full 256×256 projection.</p>
+<div class="rank-math"><div><b>Auto-rank rule</b><code>r = ceil(D / 16)</code><span>D=128 → 8 compact coordinates</span></div><div><b>Δ projection weights</b><code>r × H</code><span>8 × 256 = 2,048 weights (plus H biases)</span></div><div><b>Direct H→H alternative</b><code>H × H</code><span>256 × 256 = 65,536 weights (plus H biases)</span></div></div>
+<p>This comparison is specifically for the <code>dt_proj</code> matrix. The preceding <code>x_proj</code> and the rest of Mamba still have their own parameters. The point is the Δ branch's compact rank bottleneck—not that the whole Mamba layer becomes 32× smaller.</p>
+<h3>4 · Remaining constructor arguments</h3>
+<ul class="variable-list"><li><code>dt_min / dt_max</code> — bounds from which initial positive step sizes are sampled (defaults 0.001 and 0.1). They set the starting scale, not hard runtime bounds on every trained Δ.</li><li><code>dt_init</code> — chooses constant or random initialization for the weights of <code>dt_proj</code>.</li><li><code>dt_scale</code> — scales the initial weight spread. <code>dt_init_floor</code> is a lower clamp on sampled initial Δ values before converting them to bias space.</li><li><code>bias</code> and <code>conv_bias</code> — separate switches: one controls linear projection biases, the other the depthwise convolution bias.</li><li><code>use_fast_path</code> — allows the code to try fused kernels when conditions permit; setting it does not alter the intended recurrence.</li><li><code>layer_idx</code> — layer identity used to retrieve the correct convolution/SSM buffers from a generation cache. Each layer must maintain its own history.</li><li><code>device</code>, <code>dtype</code>, and <code>factory_kwargs</code> — device selects CPU/GPU placement; dtype selects numerical precision (e.g. fp32/bf16); the dictionary forwards both consistently into newly created modules.</li></ul>
+<div class="walk-callout"><b>Worked example · keep the axes straight</b><p>Choose <code>D=128</code>, <code>E=2</code>, <code>H=256</code>, <code>N=16</code>, and auto <code>r=8</code>. An input token is a 128-number vector. The internal stream becomes 256 channels. Each channel carries a 16-coordinate SSM state. The Δ branch compresses token features to 8 numbers, then expands to 256 channel-wise Δ values. B and C each have N=16 values per token/channel grouping. B is batch size and should not be confused with the SSM coefficient <code>B_t</code>.</p></div>
+</div><div class="navexp"><button data-prev="-1" disabled="">← Previous</button><button data-next="1">Next block →</button></div></article><article class="explanation" data-exp="1" hidden=""><div class="eyebrow">BLOCK 02</div><h2>Projection and convolution modules</h2><div class="walkthrough"><p>These lines instantiate the learned transformations—not just names. Follow the last dimension of the tensors.</p><ul>
+<li><code>in_proj: Linear(D → 2H)</code>. For each token it produces 2H values, later split into signal <code>x</code> and gate <code>z</code>, each width H. With D=128 and H=256, output width is 512.</li>
+<li><code>conv1d</code> has H input and H output channels, kernel <code>d_conv</code>, and <code>groups=H</code>. Grouping equal to channel count makes it depthwise: every channel has its own local temporal filter; channels are not mixed by this convolution.</li>
+<li><code>padding=d_conv−1</code> creates enough padded positions for causal convolution. The forward code trims/updates the result so output sequence length aligns with the input; future samples must not influence earlier outputs.</li>
+<li><code>activation="silu"</code> records the activation name; <code>nn.SiLU()</code> is the actual module. SiLU(x)=x·sigmoid(x), a smooth nonlinear gate-like activation.</li>
+<li><code>x_proj: Linear(H → r+2N)</code>. Per token, it emits three concatenated groups: r compact Δ features, N values for B, and N values for C. Thus output width is r+2N (8+32=40 in the example).</li>
+<li><code>dt_proj: Linear(r → H)</code>. Expands the compact r-dimensional Δ representation into one Δ value per inner channel. Its bias is enabled because its carefully initialized bias sets the initial time-scale regime.</li></ul>
+<div class="walk-callout"><b>Shape trace (one token)</b><p><code>(B,L,D) → in_proj → (B,L,2H) → split → x,z each (B,L,H)</code>. After local convolution, <code>x_proj</code> gives <code>(B,L,r+2N)</code>; splitting yields Δ-low-rank, B and C. Δ is then projected to H.</p></div><p><strong>Why two projections for Δ?</strong> The model predicts a small r-dimensional representation from each token, then maps it to H channel-specific step sizes. This constrains/parameterizes the Δ prediction compactly instead of directly predicting H values from H features in one unconstrained projection.</p></div><div class="navexp"><button data-prev="0">← Previous</button><button data-next="2">Next block →</button></div></article><article class="explanation" data-exp="2" hidden=""><div class="eyebrow">BLOCK 03</div><h2>Initialize Δ and the SSM dynamics</h2><div class="walkthrough"><p>This block initializes parameters so the recurrence starts in a numerically sensible time-scale range. It is not processing an utterance or sequence; it is preparing trainable values.</p><ul>
+<li><code>dt_init_std = dt_rank**−0.5 × dt_scale</code>: scales the initial Δ-projection weight magnitude inversely with the square root of rank. This controls initialization spread as rank changes.</li>
+<li><code>dt_init="constant"</code> fills the projection weights with that value; <code>"random"</code> samples uniformly between its negative and positive bounds. Any other choice raises an explicit error.</li>
+<li><code>dt</code> is sampled log-uniformly between <code>dt_min</code> and <code>dt_max</code>: sampling uniformly in log space gives coverage across scales rather than concentrating linearly near one end. It is clamped to <code>dt_init_floor</code>.</li>
+<li><code>inv_dt</code> applies inverse softplus. Since runtime Δ uses softplus, the bias is set so <code>softplus(bias)</code> starts at the sampled desired positive dt. The <code>no_grad</code> copy changes initialization without building a gradient graph; <code>_no_reinit</code> protects this special bias from a generic later reinitializer.</li>
+<li><code>A</code> starts as values 1…N repeated for every inner channel, shape <code>(H,N)</code>. <code>A_log=log(A)</code> is stored as a trainable parameter; the forward path reconstructs <code>A=−exp(A_log)</code>, giving negative decay rates. Keeping it in fp32 and excluding weight decay protects sensitive dynamics parameters.</li>
+<li><code>D</code> is a trainable vector of ones, shape <code>(H,)</code>, representing the direct/skip contribution in the scan output. It is also exempted from weight decay.</li>
+<li><code>out_proj: Linear(H → D)</code> returns the expanded internal features to the layer’s external width so the residual stream can add it to the original input.</li></ul>
+<div class="walk-callout"><b>Intuition for Δ</b><p>Δ acts like a learned per-token/per-channel step size controlling how much continuous-time dynamics advance. Softplus guarantees Δ&gt;0. Initializing it over a range lets channels begin with different effective time scales; training can then adapt them.</p></div></div><div class="navexp"><button data-prev="1">← Previous</button><button data-next="3">Next block →</button></div></article><article class="explanation" data-exp="3" hidden=""><div class="eyebrow">BLOCK 04</div><h2>Forward: routing and fused path</h2><div class="walkthrough"><p><code>forward(hidden_states, inference_params)</code> receives a batch of sequences with shape <code>(B,L,D)</code> and returns the same external shape. The first decision is execution mode, not a change to Mamba’s model definition.</p><ul>
+<li>If inference parameters indicate generation has already advanced beyond the prompt/prefix offset, the code uses the one-token <code>step()</code> route. Cached autoregressive generation should update state for the newly arrived token rather than recompute the entire prefix.</li>
+<li>When fast-path conditions and kernels are available, <code>mamba_inner_fn</code> fuses several projections, convolution, parameter generation, scan, gating and output projection. Fusion reduces intermediate memory traffic and launch overhead.</li>
+<li>If the fused route is unavailable or unsuitable, the explicit fallback is taken. This is pedagogically useful because it exposes intermediate tensors, while preserving the same broad computation.</li>
+<li>The code obtains/allocates convolution and SSM cache states only when inference caching is requested. Training/full-sequence mode normally computes the sequence scan without mutating a generation cache.</li></ul>
+<div class="walk-callout"><b>Important distinction</b><p>“Fast path” means optimized implementation/fusion. It is not a different architecture. Read the fallback to understand the math and the fused call to understand how production code avoids materializing every intermediate.</p></div></div><div class="navexp"><button data-prev="2">← Previous</button><button data-next="4">Next block →</button></div></article><article class="explanation" data-exp="4" hidden=""><div class="eyebrow">BLOCK 05</div><h2>Forward: local mixing and selective coefficients</h2><div class="walkthrough"><p>The fallback begins with the projected stream and separates two roles. <code>x</code> carries features to be transformed; <code>z</code> is retained as a multiplicative gate.</p><ul>
+<li><code>x, z = xz.chunk(2, dim=1)</code> splits the 2H channels. In this source’s layout, the sequence is arranged channel-first for convolution, so keep track of the layout rather than assuming every tensor is B,L,H.</li>
+<li>The causal depthwise convolution adds short-range context independently to each channel. The activation is applied after convolution. If a cache exists, the last convolution window is updated so the next token can continue without replaying history.</li>
+<li>The convolved features are moved/reshaped into per-token vectors and passed through <code>x_proj</code>. The resulting vector is split into <code>dt_lowrank</code>, <code>B_t</code>, and <code>C_t</code> of widths r, N, and N.</li>
+<li><code>dt_proj(dt_lowrank)</code> maps r→H; runtime softplus makes Δ positive. B and C are input-dependent coefficients, varying with token instead of being fixed across the whole sequence.</li>
+<li>Before scan, layouts are adjusted to the scan API: channel/sequence and state axes must match its expected conventions. This is why shape comments and rearranges are essential in this source.</li></ul>
+<div class="walk-callout"><b>Per-token output of x_proj</b><p>For H=256, N=16, r=8: 40 values/token → 8 Δ-lowrank + 16 B + 16 C. The 8 Δ values are expanded to 256. B and C describe how the current token writes into and reads from the N-dimensional state for each channel.</p></div></div><div class="navexp"><button data-prev="3">← Previous</button><button data-next="5">Next block →</button></div></article><article class="explanation" data-exp="5" hidden=""><div class="eyebrow">BLOCK 06</div><h2>Selective scan and output projection</h2><div class="walkthrough"><p><code>selective_scan_fn</code> is the recurrence engine. It consumes the channel input, positive Δ, decay matrix A, token-dependent B and C, skip D, and optionally the gate z.</p><ul>
+<li>Conceptually each channel maintains an N-dimensional hidden state. At every time index, Δ and B determine the transition/write; C reads the state into an output value. A supplies stable decay dynamics.</li>
+<li><code>D</code> adds a direct channelwise contribution from the input (skip path), rather than forcing all signal through the latent state.</li>
+<li>The optional last-state return is used when the caller needs the terminal recurrent state for continued inference. It is distinct from the sequence of outputs.</li>
+<li>After scan, the tensor is restored to token-major representation <code>(B,L,H)</code>. The gate branch contributes through SiLU(z), then <code>out_proj</code> maps H back to D.</li>
+<li>The residual connection is applied by the surrounding Mamba block/model architecture; this module’s own <code>out_proj</code> specifically restores width.</li></ul>
+<div class="walk-callout"><b>Why scan?</b><p>The recurrence is sequential in its mathematical definition, but the selective-scan operator exploits associative composition of state-transition summaries to parallelize across sequence positions. The low-level kernel details belong in the later scan/inference walkthrough.</p></div></div><div class="navexp"><button data-prev="4">← Previous</button><button data-next="6">Next block →</button></div></article><article class="explanation" data-exp="6" hidden=""><div class="eyebrow">BLOCK 07</div><h2>step(): incremental one-token decode</h2><div class="walkthrough"><p><code>step()</code> is the cached autoregressive path. It asserts that sequence length is exactly one: <code>hidden_states=(B,1,D)</code>. It is not designed to run a long prompt in one call.</p><ul>
+<li>The token is projected to 2H and split into signal and gate.</li>
+<li>The convolution cache stores recent inputs for each channel. The current token is appended/shifted through that finite window and the causal convolution result is computed without revisiting old tokens.</li>
+<li>The current feature produces Δ, B and C just as in the full-sequence route.</li>
+<li>The SSM state buffer has shape <code>(B,H,N)</code>. The current token updates it in place using discretized dynamics; the resulting state is read through C and combined with D.</li>
+<li>If the Triton <code>selective_state_update</code> kernel exists, code may dispatch to it. Otherwise the PyTorch fallback explicitly computes the state update. The fast and fallback routes should agree mathematically.</li>
+<li>The gated result is projected H→D and returned for this single position.</li></ul>
+<div class="walk-callout"><b>Full sequence vs step</b><p>Full sequence: process L positions through a scan. Decode step: process one new position while carrying conv and SSM state from previous calls. This is why cached generation avoids recomputing the entire prefix.</p></div></div><div class="navexp"><button data-prev="5">← Previous</button><button data-next="7">Next block →</button></div></article><article class="explanation" data-exp="7" hidden=""><div class="eyebrow">BLOCK 08</div><h2>Inference cache: allocate, retrieve, reset</h2><div class="walkthrough"><p>Two state buffers are retained per layer. The legacy dictionary name <code>key_value_memory_dict</code> is inherited infrastructure; these entries are not Transformer key/value attention tensors.</p><ul>
+<li><code>conv_state</code> shape <code>(B,H,d_conv)</code>: recent per-channel values needed by the causal convolution. It is a finite history window.</li>
+<li><code>ssm_state</code> shape <code>(B,H,N)</code>: recurrent latent state for each batch item, inner channel and state coordinate.</li>
+<li><code>allocate_inference_cache</code> creates zero-filled buffers and selects device/dtype based on module parameters or an explicit dtype override. <code>max_seqlen</code> is part of the interface, but these fixed-size recurrent buffers do not grow with sequence length.</li>
+<li><code>_get_states_from_cache</code> checks <code>layer_idx</code>. If this layer has no entry, it allocates and stores both states; otherwise it retrieves the existing pair.</li>
+<li><code>initialize_states=True</code> zeros both existing buffers, starting a fresh stream/prompt while reusing memory.</li>
+<li>Because state is keyed per layer, each Mamba layer maintains its own temporal memory. Reusing a cache with a changed batch size is flagged in the source as a potential concern.</li></ul>
+<div class="walk-callout"><b>Memory scaling</b><p>State storage is proportional to <code>B·H·(d_conv + N)</code> per layer, not to B·L·H. This bounded cache is the key practical distinction from retaining every past hidden representation.</p></div></div><div class="navexp"><button data-prev="6">← Previous</button><button data-next="8" disabled="">Next block →</button></div></article></aside></div><div class="bottom"><a href="mamba.html">← Return to conceptual Mamba lecture</a> · <a href="https://github.com/state-spaces/mamba/blob/main/mamba_ssm/modules/mamba_simple.py">Open upstream mamba_simple.py ↗</a></div></main><script>
+const blocks=[...document.querySelectorAll('.source-block')], exps=[...document.querySelectorAll('.explanation')];let current=0;function setActive(i,scroll=false){i=Math.max(0,Math.min(exps.length-1,Number(i)));current=i;exps.forEach((e,j)=>e.hidden=j!==i);blocks.forEach((b,j)=>b.classList.toggle('active',j===i));if(scroll)blocks[i].scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>setActive(b.dataset.focus)));document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>setActive(b.dataset.prev,true)));document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>setActive(b.dataset.next,true)));const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length){const el=visible[0].target;setActive(el.dataset.block);}}, {root:null,rootMargin:'-18% 0px -65% 0px',threshold:0});blocks.forEach(b=>observer.observe(b));setActive(0);
+</script><link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/one-dark.min.css" rel="stylesheet"/>
+<style id="voctramind-semantic-python-theme">
+.source-code{background:#0d0f13!important;color:#e8eaf2!important}.source-code code{background:transparent!important}
+.source-code .hljs-keyword,.source-code .hljs-literal{color:#f08080!important;font-weight:600}.source-code .hljs-string{color:#8be9fd!important}.source-code .hljs-title.function_,.source-code .hljs-title,.source-code .hljs-built_in{color:#69b7ff!important}.source-code .hljs-comment{color:#9298a7!important;font-style:italic}.source-code .hljs-number{color:#c7a5ff!important}.source-code .hljs-operator,.source-code .hljs-punctuation{color:#d8dce8!important}.source-code .hljs-params,.source-code .hljs-variable,.source-code .hljs-property{color:#e8eaf2!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/python.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.source-code .src').forEach(el=>{const raw=el.textContent;el.textContent=raw;el.classList.add('language-python');hljs.highlightElement(el);});});</script></body></html>
+<style id="voctramind-neon-code-correction">
+.source-block{background:#05060b!important;border:1px solid #29213e!important;box-shadow:0 14px 38px rgba(5,4,18,.22)}
+.block-head{background:#10111b!important;border-bottom:1px solid #29213e!important}
+.source-code{background:#05060b!important;color:#f5f3ff!important}
+.tok-keyword{color:#ff4fd8!important;font-weight:700}.tok-function{color:#38e8ff!important;font-weight:600}.tok-string{color:#eaff58!important}.tok-comment{color:#9a9bb8!important;font-style:italic}.tok-number{color:#b58cff!important}.tok-operator{color:#ff9b55!important}
+.src{color:#f5f3ff!important}.ln{color:#74738f!important;border-right-color:#28243d!important}
+.workspace{grid-template-columns:minmax(0,1.08fr) minmax(470px,.92fr)!important;gap:30px!important}
+.explain-pane{padding:36px 40px!important;min-height:520px!important;background:#fff!important}
+.explain-pane h2{font-size:clamp(1.9rem,2.25vw,2.4rem)!important;line-height:1.22!important}
+.explain-pane p{font-size:1.08rem!important;line-height:1.9!important;margin-bottom:1.2rem!important}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) minmax(360px,.85fr)!important;gap:20px!important}.explain-pane{padding:26px!important}}
+@media(max-width:900px){.workspace{grid-template-columns:1fr!important}.explain-pane{grid-row:1!important;min-height:0!important}}
+</style>

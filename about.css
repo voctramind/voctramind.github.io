@@ -975,3 +975,15 @@ body {
     padding: 58px 0 58px;
   }
 }
+
+.lab-link {
+    color: #6d65ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.lab-link:hover {
+    color: #d32dff;
+    text-decoration: underline;
+}

@@ -3,78 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Model Mechanics — VoctraMind</title>
+  <title>Backbones — VoctraMind</title>
   <link rel="stylesheet" href="mechanics.css">
 </head>
-
 <body>
-  <main class="mechanics-page">
+  <main class="la-page">
+    <nav class="la-nav"><a href="../index.html">← VOCTRAMIND</a></nav>
 
-    <nav class="mechanics-nav">
-      <a href="index.html">← VOCTRAMIND</a>
-    </nav>
-
-    <header class="mechanics-header">
-     
-
-      <h1>
-        The Ever-Expanding AI Universe
-      </h1>
-
+    <header class="la-header">
+      <div class="la-kicker">DEEP LEARNING ARCHITECTURES</div>
+      <h1>Backbones</h1>
+      <div class="la-intro">
+        <p>The heart of deep learning lies in its architectures.</p>
+        <p>Every architecture embodies a different way of processing information, learning representations, and capturing patterns. Each comes with its own strengths, trade-offs, and computational characteristics—whether in memory, compute, latency, scalability, or the nature of the dependencies it can model.</p>
+        <p><strong>Your needs determine what is appropriate.</strong> A clear understanding of architectures enables you to look beyond model names, reason about their underlying principles, and choose the right computational structures and components for your problem.</p>
+        <p>Explore the foundations, understand the trade-offs, and discover how architectural ideas have evolved to shape modern deep learning.</p>
+        <p class="la-tagline">Understand the principles. Navigate the trade-offs. Architect intelligently.</p>
+      </div>
     </header>
 
-
-    <!-- =========================
-         MODEL MECHANICS KNOWLEDGE MAP
-         ========================= -->
-
-    <section
-      class="mechanics-web"
-      aria-label="Model Mechanics knowledge map"
-    >
-
-      <svg id="mechanicsLines" aria-hidden="true"></svg>
-
-      <div id="mechanicsNodes"></div>
-
+    <section class="la-path-section" aria-label="Backbone architecture families">
+      <div class="la-path-heading">
+        <span class="la-path-label">ARCHITECTURE FAMILIES</span>
+        <span class="la-path-hint">Select a family to explore</span>
+      </div>
+      <div class="la-path" id="backbonesPath"></div>
     </section>
-
-      <!-- =========================
-         MY RESEARCH BADGE
-         ========================= -->
-
-
-    <div
-        class="research-legend">
-        <span class="research-star">★</span>
-        <span>contains my published research</span>
-    </div>
-    </div>
-
-
-
-    <!-- =========================
-         TOPIC INFORMATION PANEL
-         ========================= -->
-
-    <section class="mechanics-topic-panel" id="mechanicsTopicPanel">
-
-   
-
-      <h2 id="mechanicsTopicTitle">
-       MODEL MACHINERY
-      </h2>
-
-      <p id="mechanicsTopicText">
-        Position Embeddings is complete. Follow the constellation to explore. More topics are coming soon.
-      </p>
-
-    </section>
-
-
   </main>
-
   <script src="mechanics.js"></script>
-
 </body>
 </html>
